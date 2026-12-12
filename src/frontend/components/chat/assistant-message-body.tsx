@@ -1,10 +1,7 @@
+import { garmentProducts, responseSections } from "@/lib/recommendations";
 
 import { LoaderCircle } from "lucide-react";
-import type {
-  ChatMessage,
-  FinalResponsePayload,
-  FinalResponseSection,
-} from "@/lib/types";
+import type { ChatMessage, FinalResponsePayload } from "@/lib/types";
 import Image from "next/image";
 import { useLocale } from "@/components/providers/locale-provider";
 import { formatPrice, getProductImage, getProductMeta } from "@/lib/format";
@@ -37,10 +34,7 @@ export function AssistantMessageBody({
     return (
       <div className="space-y-3">
         {getTextParagraphs(message.content).map((paragraph, index) => (
-          <p
-            key={`${message.id}-${index}`}
-            className={assistantTextClassName}
-          >
+          <p key={`${message.id}-${index}`} className={assistantTextClassName}>
             {paragraph}
           </p>
         ))}
@@ -54,35 +48,7 @@ export function AssistantMessageBody({
     );
   }
 
-  const rawSections: FinalResponseSection[] =
-    payload.sections.length > 0
-      ? payload.sections
-      : [{ type: "text" as const, content: message.content, title: null }];
-
-  const sections = rawSections.reduce<FinalResponseSection[]>((deduped, section) => {
-    if (
-      section.type === "product_highlights" ||
-      section.type === "garment_recommendations"
-    ) {
-      return deduped.some(
-        (dedupedSection) =>
-          dedupedSection.type === "product_highlights" ||
-          dedupedSection.type === "garment_recommendations",
-      )
-        ? deduped
-        : [...deduped, section];
-    }
-
-    if (section.type === "outfit_recommendations") {
-      return deduped.some(
-        (dedupedSection) => dedupedSection.type === "outfit_recommendations",
-      )
-        ? deduped
-        : [...deduped, section];
-    }
-
-    return [...deduped, section];
-  }, []);
+  const sections = responseSections(payload, message.content);
 
   return (
     <div className="space-y-4">
@@ -90,30 +56,17 @@ export function AssistantMessageBody({
         if (section.type === "text" && section.content) {
           return (
             <div key={`${message.id}-text-${index}`} className="space-y-3">
-              {getTextParagraphs(section.content).map(
-                (paragraph, paragraphIndex) => (
-                  <p
-                    key={`${message.id}-text-${index}-${paragraphIndex}`}
-                    className={assistantTextClassName}
-                  >
-                    {paragraph}
-                  </p>
-                ),
-              )}
+              {getTextParagraphs(section.content).map((paragraph, paragraphIndex) => (
+                <p key={`${message.id}-text-${index}-${paragraphIndex}`} className={assistantTextClassName}>
+                  {paragraph}
+                </p>
+              ))}
             </div>
           );
         }
 
-        if (
-          section.type === "product_highlights" ||
-          section.type === "garment_recommendations"
-        ) {
-          return (
-            <ProductHighlightsSection
-              key={`${message.id}-products-${index}`}
-              payload={payload}
-            />
-          );
+        if (section.type === "product_highlights" || section.type === "garment_recommendations") {
+          return <ProductHighlightsSection key={`${message.id}-products-${index}`} payload={payload} />;
         }
 
         if (section.type === "outfit_recommendations") {
@@ -142,38 +95,32 @@ export function AssistantMessageBody({
   );
 }
 
-function ProductHighlightsSection({
-  payload,
-}: {
-  payload: FinalResponsePayload;
-}) {
+function ProductHighlightsSection({ payload }: { payload: FinalResponsePayload }) {
   const { language, t } = useLocale();
-  const groups = payload.recommendations.product_highlights ?? [];
+  const { product_highlights, garments } = payload.recommendations;
+  const groups = product_highlights?.length
+    ? product_highlights
+    : (garments ?? [])
+        .map((garment) => {
+          return { group_label: garment.summary_label, products: garmentProducts(garment) };
+        })
+        .filter((group) => group.products.length);
 
   if (groups.length === 0) {
     return null;
   }
 
   return (
-    <section className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(32,31,31,0.62)] p-4">
+    <section className="py-2">
       <div className="space-y-3">
         {groups.map((group) => (
-          <div
-            key={`${group.group_label}-${group.products[0]?.id ?? "empty"}`}
-            className="space-y-3 rounded-[1.15rem] bg-[var(--surface-low)] p-4"
-          >
+          <div key={`${group.group_label}-${group.products[0]?.id ?? "empty"}`} className="space-y-3">
             <div className="flex items-center justify-between gap-3">
               <p className="text-sm font-semibold text-[var(--text)]">{group.group_label}</p>
-              <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-[var(--muted)]">
-                {t(
-                  pluralKey(
-                    language,
-                    group.products.length,
-                    "chat.pick.one",
-                    "chat.pick.other",
-                  ),
-                  { count: group.products.length },
-                )}
+              <span className="text-xs text-[var(--muted)]">
+                {t(pluralKey(language, group.products.length, "chat.pick.one", "chat.pick.other"), {
+                  count: group.products.length,
+                })}
               </span>
             </div>
 
@@ -203,15 +150,8 @@ function ProductHighlightsSection({
                       <p className="text-sm font-semibold text-[var(--text)]">
                         {product.product_display_name || group.group_label}
                       </p>
-                      <p className="mt-1 line-clamp-2 text-xs leading-6 text-[var(--muted)]">
-                        {group.group_label}
-                      </p>
                       <p className="mt-2 text-[11px] uppercase tracking-[0.16em] text-[var(--muted)]">
-                        {getProductMeta(
-                          product,
-                          t("product.noPreciseMatch"),
-                          t("product.curatedSelection"),
-                        )}
+                        {getProductMeta(product, t("product.noPreciseMatch"), t("product.curatedSelection"))}
                       </p>
                       {product.price !== null && product.price !== undefined ? (
                         <div className="mt-3 text-xs font-semibold text-[var(--text)]">
@@ -248,11 +188,10 @@ function OutfitRecommendationsSection({
   }
 
   return (
-    <section className="rounded-[1.4rem] border border-[var(--line)] bg-[rgba(32,31,31,0.62)] p-4">
+    <section>
       <div className="grid gap-3">
         {payload.recommendations.outfits.map((outfit, index) => {
-          const isSelected =
-            activeRecommendationMessageId === messageId && activeOutfitIndex === index;
+          const isSelected = activeRecommendationMessageId === messageId && activeOutfitIndex === index;
 
           return (
             <button
@@ -263,13 +202,12 @@ function OutfitRecommendationsSection({
                   ? "border-[var(--accent)] bg-[var(--accent-soft)]"
                   : "border-[var(--line)] bg-[var(--surface)] hover:border-[var(--line-strong)] hover:bg-[var(--surface-high)]"
               }`}
+              aria-pressed={isSelected}
               onClick={() => onSelectOutfit(messageId, index)}
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <h4 className="mt-2 text-base font-semibold text-[var(--text)]">
-                    {outfit.summary_label}
-                  </h4>
+                  <h4 className="mt-2 text-base font-semibold text-[var(--text)]">{outfit.summary_label}</h4>
                 </div>
               </div>
 
@@ -277,8 +215,17 @@ function OutfitRecommendationsSection({
                 {outfit.items.map((item, itemIndex) => (
                   <span
                     key={`${messageId}-outfit-chip-${index}-${itemIndex}`}
-                    className="rounded-full bg-[var(--surface-high)] px-3 py-1 text-xs text-[var(--muted)]"
+                    className="flex items-center gap-2 text-sm text-[var(--muted)]"
                   >
+                    {getProductImage(item.best_match) && (
+                      <Image
+                        alt=""
+                        src={getProductImage(item.best_match)!}
+                        width={46}
+                        height={58}
+                        className="h-[58px] rounded-md object-cover"
+                      />
+                    )}
                     {item.summary_label}
                   </span>
                 ))}

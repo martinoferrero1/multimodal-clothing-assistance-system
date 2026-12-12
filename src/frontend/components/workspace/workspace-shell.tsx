@@ -26,8 +26,8 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <div className="app-background relative min-h-screen overflow-hidden lg:h-screen">
-      <div className="relative z-10 flex min-h-screen lg:h-screen">
+    <div className="app-background relative h-dvh overflow-hidden">
+      <div className="relative z-10 flex h-full">
         <Sidebar
           compact={compactSidebar}
           desktopVisible={desktopSidebarVisible}
@@ -48,8 +48,8 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
           </button>
         ) : null}
 
-        <div className="flex min-h-screen flex-1 flex-col lg:h-screen lg:overflow-hidden">
-          <header className="sticky top-0 z-30 flex items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:hidden">
+        <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+          <header className="z-30 flex shrink-0 items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:hidden">
             <button
               className="glass hairline inline-flex h-12 w-12 items-center justify-center rounded-full"
               onClick={() => setSidebarOpen(true)}
@@ -69,7 +69,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
             </div>
           </header>
 
-          <div className="flex-1 px-4 pb-4 sm:px-6 lg:min-h-0 lg:overflow-hidden lg:px-4 lg:pb-4">
+          <div className="min-h-0 flex-1 overflow-hidden px-3 pb-3 sm:px-6 lg:px-4 lg:pb-4">
             {children}
           </div>
         </div>
