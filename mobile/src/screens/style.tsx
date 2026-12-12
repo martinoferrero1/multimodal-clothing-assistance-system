@@ -1,5 +1,14 @@
+import { useNavigation } from "@react-navigation/native";
+import type { Navigation } from "../navigation-types";
 import { useRef, useState } from "react";
-import { PanResponder, Pressable, ScrollView, Text, View } from "react-native";
+import {
+  Image,
+  PanResponder,
+  Pressable,
+  ScrollView,
+  Text,
+  View,
+} from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import Svg, {
   Defs,
@@ -17,7 +26,6 @@ import {
   Chip,
   Field,
   Page,
-  Photo,
   ScreenHeading,
   Sheet,
 } from "../ui/components";
@@ -25,6 +33,7 @@ import { s, colors } from "../ui/theme";
 
 export function StyleScreen() {
   const { l } = useApp();
+  const navigation = useNavigation<Navigation>();
   const [category, setCategory] = useState<GarmentCategory>("top");
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<
@@ -65,12 +74,27 @@ export function StyleScreen() {
         v[garment.category]?.id === garment.id ? undefined : garment,
     }));
   }
+  const pieces = Object.values(selected).filter((g): g is Garment =>
+    Boolean(g),
+  );
+  function completeLook() {
+    const names = pieces
+      .map((g) => g.brand + " " + g.name + " (" + g.colorName + ")")
+      .join(", ");
+    setSummary(false);
+    navigation.navigate("Chat", {
+      draft:
+        l(
+          "Armá un look con estas prendas y sugerí lo que falta. ",
+          "Build an outfit around these pieces and suggest what’s missing. ",
+        ) +
+        names +
+        ".",
+    });
+  }
   return (
     <Page>
-      <ScreenHeading
-        title={l("Creá tu estilo.", "Create your style.")}
-        eyebrow={l("TU ATELIER PERSONAL", "YOUR PERSONAL ATELIER")}
-      />
+      <ScreenHeading title={l("Creá tu estilo.", "Create your style.")} />
       <LinearGradient
         colors={["#25212b", "#171717"]}
         style={[s.card, { alignItems: "center", paddingVertical: 12, gap: 6 }]}
@@ -180,11 +204,18 @@ export function StyleScreen() {
         </View>
       </LinearGradient>
       <Button
-        title={`${l("Tu look actual", "Your current look")} · ${Object.values(selected).filter(Boolean).length}`}
+        title={`${l("Tu look actual", "Your current look")} · ${pieces.length}`}
         secondary
         icon="layers-outline"
         onPress={() => setSummary(true)}
       />
+      {pieces.length > 0 && (
+        <Button
+          title={l("Completar con IA", "Complete with AI")}
+          onPress={completeLook}
+          icon="sparkles-outline"
+        />
+      )}
       <View style={s.wrap}>
         {(["top", "bottom", "shoes"] as const).map((key, i) => (
           <Chip
@@ -197,7 +228,10 @@ export function StyleScreen() {
               ][i]
             }
             selected={key === category}
-            onPress={() => setCategory(key)}
+            onPress={() => {
+              setCategory(key);
+              setQuery("");
+            }}
           />
         ))}
       </View>
@@ -231,7 +265,16 @@ export function StyleScreen() {
               },
             ]}
           >
-            <Photo uri={garment.image} size={130} />
+            <Image
+              source={garment.image}
+              resizeMode="contain"
+              style={{
+                width: "100%",
+                height: 130,
+                borderRadius: 10,
+                backgroundColor: "#fff",
+              }}
+            />
             <Text numberOfLines={2} style={s.text}>
               {garment.name}
             </Text>
@@ -298,6 +341,8 @@ export function StyleScreen() {
           secondary
           onPress={() => {
             setSelected({});
+            setQuery("");
+            setSummary(false);
             rotate(0);
           }}
         />

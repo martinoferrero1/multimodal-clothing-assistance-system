@@ -7,7 +7,7 @@ export type Garment = {
   brand: string;
   color: string;
   colorName: string;
-  image: string;
+  image: import("react-native").ImageSourcePropType;
   shape:
     | "shirt"
     | "tee"
@@ -28,8 +28,7 @@ export const garments: Garment[] = [
     brand: "Turtle",
     color: "#233452",
     colorName: "Navy blue",
-    image:
-      "https://assets.myntassets.com/h_1440,q_95,w_1080/v1/images/style/properties/98d4d8ff4f264ca568ba948a4524c92f_images.jpg",
+    image: require("../../assets/wardrobe/15970.jpg"),
     shape: "shirt",
   },
   {
@@ -39,8 +38,7 @@ export const garments: Garment[] = [
     brand: "Puma",
     color: "#777878",
     colorName: "Grey",
-    image:
-      "https://assets.myntassets.com/h_1440,q_95,w_1080/v1/images/style/properties/Puma-Men-Grey-T-shirt_42bb3c514744f090429ae8c6abc99abd_images.jpg",
+    image: require("../../assets/wardrobe/53759.jpg"),
     shape: "tee",
   },
   {
@@ -50,8 +48,7 @@ export const garments: Garment[] = [
     brand: "Adidas",
     color: "#53575b",
     colorName: "Graphite",
-    image:
-      "https://assets.myntassets.com/h_1440,q_95,w_1080/v1/images/style/properties/2fb677682f3db4d68d91735fbb248be9_images.jpg",
+    image: require("../../assets/wardrobe/13089.jpg"),
     shape: "sweatshirt",
   },
   {
@@ -61,8 +58,7 @@ export const garments: Garment[] = [
     brand: "Forever New",
     color: "#d0c5af",
     colorName: "Cream",
-    image:
-      "https://assets.myntassets.com/h_1440,q_95,w_1080/v1/images/style/properties/015d1e76c5b83086a6225a862b80bf31_images.jpg",
+    image: require("../../assets/wardrobe/6889.jpg"),
     shape: "jacket",
   },
   {
@@ -72,8 +68,7 @@ export const garments: Garment[] = [
     brand: "Peter England",
     color: "#37577b",
     colorName: "Denim blue",
-    image:
-      "https://assets.myntassets.com/h_1440,q_95,w_1080/v1/images/style/properties/9518118a48a32e2fe37e6332b797849f_images.jpg",
+    image: require("../../assets/wardrobe/39386.jpg"),
     shape: "jeans",
   },
   {
@@ -83,8 +78,7 @@ export const garments: Garment[] = [
     brand: "John Miller",
     color: "#242526",
     colorName: "Black",
-    image:
-      "https://assets.myntassets.com/h_1440,q_95,w_1080/v1/images/style/properties/c89dcbbbb1808b968817653e03b8b2b5_images.jpg",
+    image: require("../../assets/wardrobe/10257.jpg"),
     shape: "trousers",
   },
   {
@@ -94,8 +88,7 @@ export const garments: Garment[] = [
     brand: "Puma",
     color: "#18191a",
     colorName: "Black",
-    image:
-      "https://assets.myntassets.com/h_1440,q_95,w_1080/v1/images/style/properties/c2a91e5ecd0c4d503645435fd3089980_images.jpg",
+    image: require("../../assets/wardrobe/18005.jpg"),
     shape: "shorts",
   },
   {
@@ -105,8 +98,7 @@ export const garments: Garment[] = [
     brand: "Puma",
     color: "#1a1b1c",
     colorName: "Black",
-    image:
-      "https://assets.myntassets.com/h_1440,q_95,w_1080/v1/images/style/properties/fc220b750764a2a093b791eaeb90fed5_images.jpg",
+    image: require("../../assets/wardrobe/9204.jpg"),
     shape: "casual",
   },
   {
@@ -116,8 +108,7 @@ export const garments: Garment[] = [
     brand: "Nike",
     color: "#e7e5df",
     colorName: "White",
-    image:
-      "https://assets.myntassets.com/h_1440,q_95,w_1080/v1/images/style/properties/97687ab5c5fb62fa367a5b5875d8835f_images.jpg",
+    image: require("../../assets/wardrobe/3168.jpg"),
     shape: "sport",
   },
 ];

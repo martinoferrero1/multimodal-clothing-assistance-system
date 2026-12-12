@@ -233,6 +233,18 @@ function Chat({ route, navigation }: ScreenProps<"Chat">) {
   const { l, t, preferences } = useApp();
   const [id, setId] = useState(route.params.id);
   const [content, setContent] = useState("");
+  const editor = useRef<TextInput>(null);
+  useFocusEffect(
+    useCallback(() => {
+      const prompt = route.params.draft;
+      if (!prompt) return;
+      setContent((previous) =>
+        [previous.trim(), prompt].filter(Boolean).join("\n"),
+      );
+      navigation.setParams({ draft: undefined });
+      editor.current?.focus();
+    }, [route.params.draft, navigation]),
+  );
   const [images, setImages] = useState<ImagePicker.ImagePickerAsset[]>([]);
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState(false);
@@ -508,7 +520,12 @@ function Chat({ route, navigation }: ScreenProps<"Chat">) {
                   key={idea}
                   title={idea}
                   secondary
-                  onPress={() => setContent(idea)}
+                  onPress={() => {
+                    setContent((previous) =>
+                      previous.trim() ? previous + "\n" + idea : idea,
+                    );
+                    editor.current?.focus();
+                  }}
                 />
               ))}
             </View>
@@ -565,6 +582,7 @@ function Chat({ route, navigation }: ScreenProps<"Chat">) {
           </ScrollView>
         )}
         <TextInput
+          ref={editor}
           accessibilityLabel={l("Mensaje", "Message")}
           placeholder={l(
             "Contame qué estás buscando…",
@@ -618,14 +636,15 @@ function Message({ message }: { message: ChatMessage }) {
         s.card,
         {
           backgroundColor:
-            message.role === "user" ? colors.soft : colors.surface,
-          padding: preferences.compactChat ? 12 : 18,
+            message.role === "user" ? colors.soft : "transparent",
+          borderWidth: 0,
+          alignSelf: message.role === "user" ? "flex-end" : "stretch",
+          maxWidth: message.role === "user" ? "88%" : "100%",
+          padding:
+            message.role === "user" ? (preferences.compactChat ? 12 : 18) : 0,
         },
       ]}
     >
-      <Text style={s.eyebrow}>
-        {message.role === "user" ? l("VOS", "YOU") : "LOOKEATE ASSISTANT"}
-      </Text>
       {message.attachments?.map((a) => (
         <Photo key={a.id} uri={a.data_url} size={200} />
       ))}
