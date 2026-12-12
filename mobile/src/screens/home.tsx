@@ -6,7 +6,7 @@ import {
   useWindowDimensions,
 } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import { LinearGradient } from "expo-linear-gradient";
+import { PhotoGlobe } from "../ui/photo-globe";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useApp } from "../core/state";
 import { Button, Page, ScreenHeading } from "../ui/components";
@@ -30,11 +30,18 @@ function Destination({
       accessibilityRole="button"
       accessibilityLabel={title}
       onPress={onPress}
-      style={[s.card, s.row]}
+      style={({ pressed }) => [
+        s.row,
+        {
+          borderBottomWidth: 1,
+          borderColor: colors.line,
+          paddingBottom: 16,
+          minHeight: 56,
+          opacity: pressed ? 0.7 : 1,
+        },
+      ]}
     >
-      <View
-        style={{ padding: 12, borderRadius: 16, backgroundColor: colors.soft }}
-      >
+      <View style={{ padding: 4 }}>
         <Ionicons name={icon} color={colors.accent} size={23} />
       </View>
       <View style={{ flex: 1, gap: 4 }}>
@@ -50,36 +57,19 @@ export function HomeScreen({
 }: {
   openTab(tab: "Assistant" | "Style" | "Catalog"): void;
 }) {
-  const { l, t, auth, preferences } = useApp();
+  const { l, auth, preferences } = useApp();
   const navigation = useNavigation<Navigation>();
   const { width } = useWindowDimensions();
   return (
     <Page>
-      <View style={s.spread}>
-        <Text style={s.eyebrow}>
-          {l("TU ESTILO, A TU MANERA", "YOUR STYLE, YOUR WAY")}
-        </Text>
-        <Text
-          style={{
-            color: colors.accent,
-            fontSize: 10,
-            padding: 7,
-            borderWidth: 1,
-            borderColor: colors.line,
-            borderRadius: 10,
-          }}
-        >
-          BETA
-        </Text>
-      </View>
-      <View style={{ gap: 12, paddingVertical: 8 }}>
+      <View style={{ gap: 8 }}>
         <Text
           accessibilityRole="header"
           style={[
             s.title,
             {
-              fontSize: width < 360 ? 39 : 46,
-              lineHeight: width < 360 ? 43 : 50,
+              fontSize: width < 360 ? 32 : 38,
+              lineHeight: width < 360 ? 36 : 42,
             },
           ]}
         >
@@ -88,40 +78,13 @@ export function HomeScreen({
             "Imagine it. Combine it.\nMake it yours.",
           )}
         </Text>
-        <Text style={s.muted}>{t("home.description")}</Text>
+        <PhotoGlobe />
+        <Button
+          title="Lookeate Assistant"
+          icon="chatbubble-outline"
+          onPress={() => openTab("Assistant")}
+        />
       </View>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Lookeate Assistant"
-        onPress={() => openTab("Assistant")}
-      >
-        <LinearGradient
-          colors={["#241c30", "#493463"]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={[s.card, { borderColor: "#74558e", gap: 18, padding: 22 }]}
-        >
-          <View style={s.spread}>
-            <Ionicons name="sparkles-outline" size={26} color={colors.accent} />
-            <Ionicons name="arrow-forward" size={22} color={colors.text} />
-          </View>
-          <Text style={[s.title, { fontSize: 34, lineHeight: 38 }]}>
-            Lookeate Assistant
-          </Text>
-          <Text style={s.text}>
-            {l(
-              "Un poco de inspiración. Un look muy vos.",
-              "A little inspiration. A look that is all you.",
-            )}
-          </Text>
-          <Text style={{ color: colors.accent, fontWeight: "700" }}>
-            {l("Empezar una conversación", "Start a conversation")} →
-          </Text>
-        </LinearGradient>
-      </Pressable>
-      <Text style={s.eyebrow}>
-        {l("EXPLORÁ LAS POSIBILIDADES", "EXPLORE THE POSSIBILITIES")}
-      </Text>
       <Destination
         title={l("Creá tu estilo", "Create your style")}
         description={l(
@@ -167,10 +130,7 @@ export function HomeScreen({
         />
       )}
       <View style={s.divider} />
-      <ScreenHeading
-        title={l("El mundo de la moda", "The world of fashion")}
-        eyebrow={l("EN LA MIRADA", "IN FOCUS")}
-      />
+      <ScreenHeading title={l("El mundo de la moda", "The world of fashion")} />
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -191,7 +151,7 @@ export function HomeScreen({
                 {
                   width: Math.min(width - 56, 300),
                   justifyContent: "space-between",
-                  backgroundColor: colors.soft,
+                  backgroundColor: colors.bg,
                 },
               ]}
             >
@@ -255,9 +215,7 @@ export function MoreScreen() {
           "Everything that inspires you, in one place.",
         )}
       />
-      <Text style={s.eyebrow}>
-        {l("DESCUBRÍ Y GUARDÁ", "DISCOVER AND SAVE")}
-      </Text>
+
       <Destination
         title={l("Mis favoritos", "My favorites")}
         description={

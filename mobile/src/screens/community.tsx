@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Linking, Text, View, ScrollView } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
+import { Linking, Pressable, Text, View, ScrollView } from "react-native";
+
 import { useApp } from "../core/state";
 import { fashionNewsArticles } from "../core/fashion-news";
 import * as api from "../core/api";
@@ -18,12 +18,17 @@ import type { ScreenProps } from "../navigation-types";
 import { colors, s } from "../ui/theme";
 import { RequireAccount } from "./auth";
 
+function normalize(text: string) {
+  return text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").trim();
+}
+
 export async function openExternal(url: string) {
   if (/^https?:\/\//i.test(url)) await Linking.openURL(url);
 }
 export function NewsScreen({ route }: ScreenProps<"News">) {
   const { l, preferences } = useApp();
   const language = preferences.language;
+  const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
   const [articleId, setArticleId] = useState(route.params?.articleId);
   const selectedArticle = fashionNewsArticles.find(
@@ -32,20 +37,26 @@ export function NewsScreen({ route }: ScreenProps<"News">) {
   const categories = [
     ...new Set(fashionNewsArticles.map((a) => a.category.en)),
   ];
+  const stories = fashionNewsArticles.filter(
+    (a) =>
+      (!category || a.category.en === category) &&
+      normalize(
+        [
+          a.title[language],
+          a.summary[language],
+          a.source,
+          a.category[language],
+        ].join(" "),
+      ).includes(normalize(search)),
+  );
   return (
     <Page>
-      <Text style={s.eyebrow}>
-        {l("EL MUNDO DE LA MODA", "THE WORLD OF FASHION")}
-      </Text>
-      <Text style={s.title}>
-        {l("Ideas que\nmarcan el ritmo.", "Ideas that\nset the pace.")}
-      </Text>
-      <Text style={s.muted}>
-        {l(
-          "La selección editorial de Lookeate.",
-          "The Lookeate editorial selection.",
-        )}
-      </Text>
+      <Text style={s.title}>{l("Noticias de moda", "Fashion news")}</Text>
+      <Field
+        label={l("Buscar por tema o fuente", "Search by topic or source")}
+        value={search}
+        onChangeText={setSearch}
+      />
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -86,45 +97,46 @@ export function NewsScreen({ route }: ScreenProps<"News">) {
           </>
         )}
       </Sheet>
-      {fashionNewsArticles
-        .filter((a) => !category || a.category.en === category)
-        .map((article, i) => (
-          <View
-            key={article.id}
-            style={[s.card, { padding: 0, overflow: "hidden" }]}
-          >
-            <LinearGradient
-              colors={i % 2 ? ["#443438", "#252027"] : ["#49335d", "#22212c"]}
-              style={{
-                padding: 24,
-                minHeight: 155,
-                justifyContent: "space-between",
-              }}
-            >
-              <Text style={s.eyebrow}>
-                {article.category[language].toUpperCase()}
-              </Text>
-              <Text style={[s.heading, { fontSize: 29 }]}>
-                {article.title[language]}
-              </Text>
-            </LinearGradient>
-            <View style={{ padding: 20, gap: 14 }}>
-              <Text style={s.muted}>
-                {article.source} ·{" "}
-                {new Date(`${article.publishedAt}T12:00:00`).toLocaleDateString(
-                  language,
-                )}
-              </Text>
-              <Text style={s.text}>{article.summary[language]}</Text>
-              <Button
-                title={l("Leer en la fuente", "Read at source")}
-                secondary
-                icon="open-outline"
-                onPress={() => openExternal(article.url)}
-              />
-            </View>
-          </View>
-        ))}
+      {stories.map((article) => (
+        <Pressable
+          key={article.id}
+          accessibilityRole="button"
+          accessibilityLabel={article.title[language]}
+          onPress={() => setArticleId(article.id)}
+          style={({ pressed }) => ({
+            gap: 10,
+            paddingVertical: 16,
+            borderTopWidth: 1,
+            borderColor: colors.line,
+            opacity: pressed ? 0.65 : 1,
+          })}
+        >
+          <Text style={s.muted}>
+            {article.source} ·{" "}
+            {new Date(article.publishedAt + "T12:00:00").toLocaleDateString(
+              language,
+            )}
+          </Text>
+          <Text style={[s.heading, { fontSize: 28, lineHeight: 33 }]}>
+            {article.title[language]}
+          </Text>
+          <Text style={{ color: colors.accent }}>
+            {article.category[language]} →
+          </Text>
+        </Pressable>
+      ))}
+      {!stories.length && (
+        <>
+          <Text style={s.muted}>{l("Sin resultados", "No results")}</Text>
+          <Button
+            title={l("Borrar filtros", "Clear filters")}
+            onPress={() => {
+              setCategory("");
+              setSearch("");
+            }}
+          />
+        </>
+      )}
     </Page>
   );
 }
@@ -149,17 +161,17 @@ function Community() {
         (filter === "subscribed"
           ? item.is_subscribed
           : item.kind === filter)) &&
-      [
-        item.title,
-        item.description,
-        item.location,
-        item.store_display_name,
-        item.store_handle,
-      ]
-        .filter(Boolean)
-        .join(" ")
-        .toLocaleLowerCase()
-        .includes(query.trim().toLocaleLowerCase()),
+      normalize(
+        [
+          item.title,
+          item.description,
+          item.location,
+          item.store_display_name,
+          item.store_handle,
+        ]
+          .filter(Boolean)
+          .join(" "),
+      ).includes(normalize(query)),
   );
   if (auth?.selected_store)
     return (
@@ -178,7 +190,6 @@ function Community() {
     );
   return (
     <Page>
-      <Text style={s.eyebrow}>LOOKEATE COMMUNITY</Text>
       <Text style={s.title}>
         {l("El estilo también\nse comparte.", "Style is better\nshared.")}
       </Text>
@@ -259,8 +270,16 @@ function Community() {
         />
       )}
       {visible?.map((item) => (
-        <View key={item.id} style={s.card}>
-          <Text style={s.eyebrow}>
+        <View
+          key={item.id}
+          style={{
+            gap: 12,
+            borderTopWidth: 1,
+            borderColor: colors.line,
+            paddingTop: 18,
+          }}
+        >
+          <Text style={s.muted}>
             {item.store_display_name ?? "Lookeate"} ·{" "}
             {item.kind === "event"
               ? l("Evento", "Event")
@@ -269,7 +288,11 @@ function Community() {
                 : "Blog"}
           </Text>
           <Text style={s.heading}>{item.title}</Text>
-          {item.description && <Text style={s.text}>{item.description}</Text>}
+          {item.description && (
+            <Text selectable style={[s.text, { lineHeight: 26 }]}>
+              {item.description}
+            </Text>
+          )}
           {item.location && <Text style={s.muted}>{item.location}</Text>}
           {item.starts_at && (
             <Text style={s.muted}>
