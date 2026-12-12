@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
-import { ArrowUpRight, CalendarDays, Info, KeyRound, MapPin, Rss, Search, Users } from "lucide-react";
+import { ArrowUpRight, CalendarDays, KeyRound, MapPin, Rss, Search, Users } from "lucide-react";
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteNavigation } from "@/components/layout/site-navigation";
@@ -20,6 +20,7 @@ export function CommunityDiscovery() {
   const { language, t } = useLocale();
   const [listings, setListings] = useState<CommunityListing[]>([]);
   const [activeFilter, setActiveFilter] = useState<CommunityListingKind | "all">("all");
+  const [following, setFollowing] = useState(false);
   const [query, setQuery] = useState("");
   const [joinCode, setJoinCode] = useState("");
   const [loading, setLoading] = useState(true);
@@ -33,14 +34,15 @@ export function CommunityDiscovery() {
   }, [t]);
 
   const visibleListings = useMemo(() => {
-    const normalizedQuery = query.trim().toLocaleLowerCase();
+    const normalizedQuery = query.trim().normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
     return listings.filter((listing) => {
+      if (following && !listing.is_subscribed) return false;
       if (activeFilter !== "all" && listing.kind !== activeFilter) return false;
       if (!normalizedQuery) return true;
-      const searchable = [listing.title, listing.description, listing.location, listing.store_display_name, listing.store_handle, t(`community.${listing.kind}` as "community.blog")].filter(Boolean).join(" ").toLocaleLowerCase();
+      const searchable = [listing.title, listing.description, listing.location, listing.store_display_name, listing.store_handle, t(`community.${listing.kind}` as "community.blog")].filter(Boolean).join(" ").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
       return searchable.includes(normalizedQuery);
     });
-  }, [activeFilter, listings, query, t]);
+  }, [following, activeFilter, listings, query, t]);
 
   async function toggleSubscription(listing: CommunityListing) {
     if (changingId) return;
@@ -74,15 +76,15 @@ export function CommunityDiscovery() {
           <form className="glass flex items-center gap-2 rounded-2xl border border-[var(--line)] p-2 pl-4 focus-within:border-[var(--accent)]" onSubmit={(event) => void joinByCode(event)}><KeyRound size={17} className="shrink-0 text-[var(--accent)]" aria-hidden="true" /><label className="sr-only" htmlFor="community-join-code">{t("community.joinCode")}</label><input id="community-join-code" value={joinCode} onChange={(event) => setJoinCode(event.target.value)} placeholder={t("community.joinPlaceholder")} className="min-w-0 flex-1 bg-transparent py-1 text-sm text-[var(--text)] outline-none placeholder:text-[var(--muted)]" /><button className="rounded-xl bg-white px-3 py-2 text-xs font-semibold text-[#111] disabled:opacity-60" type="submit" disabled={joining || !joinCode.trim()}>{t("community.join")}</button></form>
         </div>
         <p className="mt-2 px-1 text-xs text-[var(--muted)]">{t("community.joinHint")}</p>
-        <div className="mt-7 flex flex-wrap items-center gap-2 border-b border-[var(--line)] pb-6">{filters.map((filter) => <button key={filter} className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${activeFilter === filter ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]" : "border-[var(--line)] text-[var(--muted)] hover:text-[var(--text)]"}`} type="button" aria-pressed={activeFilter === filter} onClick={() => setActiveFilter(filter)}>{t(`community.${filter}` as "community.all")}</button>)}<div className="group relative flex"><span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--line)] text-[var(--accent)] transition group-hover:border-[var(--accent)] group-hover:bg-[var(--accent-soft)]" aria-hidden="true"><Info size={17} /></span><div className="pointer-events-none absolute left-0 top-full z-20 mt-3 w-80 max-w-[calc(100vw-2.5rem)] translate-y-1 rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] p-4 text-sm leading-6 text-[var(--muted)] opacity-0 shadow-[0_18px_44px_rgba(0,0,0,0.28)] transition duration-150 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100"><p>{t("community.areasInfoDescription")}</p><a className="mt-3 inline-flex items-center gap-1.5 font-semibold text-[var(--accent)] transition hover:text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]" href="/faq#community-areas">{t("community.moreInfo")}<ArrowUpRight size={14} aria-hidden="true" /></a></div></div></div>
+        <div className="mt-7 flex flex-wrap items-center gap-2 border-b border-[var(--line)] pb-6">{filters.map((filter) => <button key={filter} className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${activeFilter === filter ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]" : "border-[var(--line)] text-[var(--muted)] hover:text-[var(--text)]"}`} type="button" aria-pressed={activeFilter === filter} onClick={() => setActiveFilter(filter)}>{t(`community.${filter}` as "community.all")}</button>)}<button type="button" aria-pressed={following} onClick={()=>setFollowing(!following)} className="ml-auto min-h-11 px-3 text-[var(--muted)] aria-pressed:text-[var(--accent)] aria-pressed:underline underline-offset-4">{t("community.following")}</button></div>
         {error ? <p role="alert" className="mt-5 rounded-xl border border-red-400/30 bg-red-400/10 px-4 py-3 text-sm text-red-200">{error}</p> : null}
         {notice ? <p className="mt-5 rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-100">{notice}</p> : null}
         {loading ? <p className="mt-10 text-sm text-[var(--muted)]">{t("workspace.connecting")}</p> : null}
         {!loading && visibleListings.length === 0 ? <div className="mt-10 rounded-2xl border border-dashed border-[var(--line-strong)] p-8 text-sm text-[var(--muted)]">{query.trim() ? t("community.searchEmpty") : t("community.empty")}</div> : null}
-        <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{visibleListings.map((listing) => {
+        <div className="mx-auto max-w-4xl divide-y divide-[var(--line)]">{visibleListings.map((listing) => {
           const start = formatDate(listing.starts_at, language);
           const icon = listing.kind === "blog" ? <Rss size={18} /> : listing.kind === "event" ? <CalendarDays size={18} /> : <MapPin size={18} />;
-          return <article key={listing.id} className="glass flex min-h-80 flex-col rounded-[1.5rem] border border-[var(--line)] p-6 transition hover:border-[var(--line-strong)]"><div className="flex items-start justify-between gap-4"><span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">{icon}</span><span className="rounded-full border border-[var(--line)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">{t(`community.${listing.kind}` as "community.blog")}</span></div><div className="mt-9 flex-1"><p className="text-xs font-semibold text-[var(--accent)]">{listing.store_display_name}</p><h2 className="serif mt-3 text-3xl leading-[1.02] tracking-[-0.02em] text-[var(--text)]">{listing.title}</h2>{listing.description ? <p className="mt-4 line-clamp-3 text-sm leading-6 text-[var(--muted)]">{listing.description}</p> : null}{listing.location || start ? <div className="mt-5 space-y-2 text-xs text-[var(--muted-soft)]">{listing.location ? <p className="flex items-center gap-2"><MapPin size={14} />{listing.location}</p> : null}{start ? <p className="flex items-center gap-2"><CalendarDays size={14} />{start}</p> : null}</div> : null}</div><div className="mt-7 flex items-center gap-3 border-t border-[var(--line)] pt-5"><button className={`inline-flex flex-1 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition ${listing.is_subscribed ? "border border-[var(--line-strong)] text-[var(--text)] hover:bg-[var(--surface-high)]" : "bg-white text-[#111] hover:bg-[var(--accent)]"}`} type="button" disabled={changingId === listing.id} onClick={() => void toggleSubscription(listing)}><Users size={15} />{listing.is_subscribed ? t("community.following") : t("community.follow")}</button>{listing.external_url ? <a className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] text-[var(--accent)] transition hover:bg-[var(--accent-soft)]" href={listing.external_url} target="_blank" rel="noreferrer" aria-label={t("community.visit")}><ArrowUpRight size={16} /></a> : null}</div></article>;
+          return <article key={listing.id} className="flex flex-col py-7 [overflow-wrap:anywhere]"><div className="flex items-start justify-between gap-4"><span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">{icon}</span><span className="rounded-full border border-[var(--line)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">{t(`community.${listing.kind}` as "community.blog")}</span></div><div className="mt-3 flex-1"><p className="text-xs font-semibold text-[var(--accent)]">{listing.store_display_name}</p><h2 className="serif mt-3 text-3xl leading-[1.02] tracking-[-0.02em] text-[var(--text)]">{listing.title}</h2>{listing.description ? <p className="mt-4 max-w-[68ch] whitespace-pre-line leading-7 text-[var(--muted)]">{listing.description}</p> : null}{listing.location || start ? <div className="mt-5 space-y-2 text-xs text-[var(--muted-soft)]">{listing.location ? <p className="flex items-center gap-2"><MapPin size={14} />{listing.location}</p> : null}{start ? <p className="flex items-center gap-2"><CalendarDays size={14} />{start}</p> : null}</div> : null}</div><div className="mt-4 flex items-center gap-3"><button className={`inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition ${listing.is_subscribed ? "border border-[var(--line-strong)] text-[var(--text)] hover:bg-[var(--surface-high)]" : "bg-white text-[#111] hover:bg-[var(--accent)]"}`} type="button" disabled={changingId === listing.id} onClick={() => void toggleSubscription(listing)}><Users size={15} />{listing.is_subscribed ? t("community.following") : t("community.follow")}</button>{listing.external_url ? <a className="inline-flex min-h-11 items-center gap-2 text-sm text-[var(--accent)] hover:underline" href={listing.external_url} target="_blank" rel="noreferrer" >{t("community.visit")}<ArrowUpRight size={16} /></a> : null}</div></article>;
         })}</div>
       </section>
       <SiteFooter />
