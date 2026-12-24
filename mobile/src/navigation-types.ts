@@ -25,7 +25,7 @@ export type RootRoutes = {
   Community: undefined;
   Store: undefined;
   StoreRegister: undefined;
-  Chat: { id?: string };
+  Chat: { id?: string; draft?: string };
   Product: { product: CatalogProduct | ProductRecommendation };
   Outfit: { outfit: OutfitRecommendation };
 };

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
-import { ChevronDown, Heart, ImageOff, LogOut, Settings } from "lucide-react";
+import { Menu, X, ChevronDown, Heart, ImageOff, LogOut, Settings } from "lucide-react";
 
 import { useAuth } from "@/components/providers/auth-provider";
 import { useLocale } from "@/components/providers/locale-provider";
@@ -18,11 +18,12 @@ export function SiteNavigation() {
   const { language, t } = useLocale();
   const router = useRouter();
   const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [favoriteMenuOpen, setFavoriteMenuOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const userActionsRef = useRef<HTMLDivElement | null>(null);
+  const userActionsRef = useRef<HTMLElement | null>(null);
   const displayName = auth.user?.display_name?.trim() || t("common.account");
   const accountInitial = displayName.slice(0, 1).toLocaleUpperCase();
   const currency = new Intl.NumberFormat(languageLocale(language), { style: "currency", currency: "USD", maximumFractionDigits: 0 });
@@ -39,18 +40,18 @@ export function SiteNavigation() {
   }, []);
 
   useEffect(() => {
-    if (!accountMenuOpen && !favoriteMenuOpen) return;
+    if (!menuOpen && !accountMenuOpen && !favoriteMenuOpen) return;
 
     function handlePointerDown(event: PointerEvent) {
       if (!userActionsRef.current?.contains(event.target as Node)) {
-        setAccountMenuOpen(false);
+        setAccountMenuOpen(false); setMenuOpen(false);
         setFavoriteMenuOpen(false);
       }
     }
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setAccountMenuOpen(false);
+        setAccountMenuOpen(false); setMenuOpen(false);
         setFavoriteMenuOpen(false);
       }
     }
@@ -61,25 +62,25 @@ export function SiteNavigation() {
       window.removeEventListener("pointerdown", handlePointerDown);
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [accountMenuOpen, favoriteMenuOpen]);
+  }, [accountMenuOpen, favoriteMenuOpen, menuOpen]);
 
   async function handleSignOut() {
-    setAccountMenuOpen(false);
+    setAccountMenuOpen(false); setMenuOpen(false);
     await auth.signOut();
     router.replace("/login");
   }
 
   return (
     <>
-      <header
+      <header ref={userActionsRef}
         className={`glass hairline fixed left-1/2 z-50 flex -translate-x-1/2 items-center justify-between rounded-2xl transition-[top,width,max-width,padding,box-shadow,background-color,border-color] duration-300 ease-out ${
           isScrolled
-            ? "top-6 w-[calc(100%-3rem)] max-w-[100rem] px-3 py-3.5 shadow-[0_12px_35px_rgba(0,0,0,0.24)] sm:px-5 sm:py-4"
-            : "top-4 w-[calc(100%-2rem)] max-w-[112rem] px-4 py-4 sm:px-6 sm:py-5"
+            ? "top-6 w-[calc(100%-3rem)] max-w-[100rem] px-2 py-2 shadow-[0_12px_35px_rgba(0,0,0,0.24)] sm:px-5 sm:py-2"
+            : "top-4 w-[calc(100%-2rem)] max-w-[112rem] px-3 py-2 sm:px-6 sm:py-3"
         }`}
       >
         <div className="flex items-center gap-4">
-          <Link className="serif text-3xl leading-none text-[var(--text)] transition hover:opacity-80 sm:text-[2.15rem]" href="/">
+          <Link className="serif text-2xl leading-none text-[var(--text)] transition hover:opacity-80 sm:text-[1.9rem]" href="/">
             Lookeate
           </Link>
           <span className="hidden rounded-full border border-[var(--line-strong)] bg-white/[0.04] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-[var(--muted)] sm:inline">
@@ -87,27 +88,32 @@ export function SiteNavigation() {
           </span>
         </div>
 
-        <div className="flex min-w-0 flex-1 items-center justify-end gap-3 sm:gap-6">
-          <nav className="hidden flex-1 items-center justify-center gap-4 text-xs text-[var(--muted)] md:flex lg:gap-6 xl:text-sm" aria-label={t("home.primaryNavigation")}>
-            <Link className={`transition hover:text-[var(--text)] ${pathname === "/" ? "font-semibold text-[var(--text)]" : ""}`} href="/">{t("sidebar.home")}</Link>
-            <Link className={`transition hover:text-[var(--text)] ${pathname.startsWith("/chat") ? "font-semibold text-[var(--text)]" : ""}`} href="/chat/new">{t("sidebar.assistant")}</Link>
-            <Link className={`transition hover:text-[var(--text)] ${pathname.startsWith("/style") ? "font-semibold text-[var(--text)]" : ""}`} href="/style">{t("home.styleTitle")}</Link>
-            <Link className={`transition hover:text-[var(--text)] ${pathname.startsWith("/catalog") ? "font-semibold text-[var(--text)]" : ""}`} href="/catalog">{t("home.catalogTitle")}</Link>
-            <Link className={`transition hover:text-[var(--text)] ${pathname.startsWith("/news") ? "font-semibold text-[var(--text)]" : ""}`} href="/news">{t("news.navLabel")}</Link>
-            <Link className={`transition hover:text-[var(--text)] ${pathname.startsWith("/community") ? "font-semibold text-[var(--text)]" : ""}`} href="/community">{t("community.navLabel")}</Link>
-            <button className="cursor-not-allowed text-left text-[var(--muted-soft)] opacity-55" type="button" disabled aria-disabled="true" title={t("common.comingSoon")}>{t("home.garmentTitle")}</button>
+        <div className="flex min-w-0 flex-1 items-center justify-end gap-1 xl:gap-6">
+          <button className="grid size-11 place-items-center xl:hidden" aria-label={t("home.primaryNavigation")} aria-expanded={menuOpen} aria-controls="site-links" onClick={() => {
+            setMenuOpen(!menuOpen);
+            setAccountMenuOpen(false);
+            setFavoriteMenuOpen(false);
+          }}>{menuOpen ? <X size={19}/> : <Menu size={19}/>}</button>
+          <nav id="site-links" aria-label={t("home.primaryNavigation")} className={(menuOpen ? "flex" : "hidden") + " absolute inset-x-0 top-full mt-2 flex-col rounded-xl bg-[var(--surface)] p-3 text-sm text-[var(--muted)] xl:static xl:mt-0 xl:flex xl:flex-1 xl:flex-row xl:justify-center xl:gap-4 xl:bg-transparent xl:p-0"}>
+            {([
+              ["/", t("sidebar.home")], ["/chat/new", t("sidebar.assistant")], ["/style", t("home.styleTitle")],
+              ["/catalog", t("home.catalogTitle")], ["/news", t("news.navLabel")], ["/community", t("community.navLabel")],
+            ] as const).map(([href, label]) => (
+              <Link key={href} href={href} onClick={() => setMenuOpen(false)} aria-current={pathname === href ? "page" : undefined}
+                className="flex min-h-11 items-center px-2 transition-colors hover:text-white aria-[current=page]:text-[var(--accent)] xl:px-0">{label}</Link>
+            ))}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-2" ref={userActionsRef}>
+          <div className="flex shrink-0 items-center gap-1" >
             <div className="relative">
               <button
-              className="inline-flex h-11 items-center gap-2 rounded-full border border-[var(--line)] bg-white/[0.035] p-1.5 pr-2.5 text-sm text-[var(--text)] transition hover:border-[var(--line-strong)] hover:bg-white/[0.07] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:pr-4"
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-[var(--line)] bg-white/[0.035] p-1.5 text-sm text-[var(--text)] transition hover:border-[var(--line-strong)] hover:bg-white/[0.07] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:pr-4"
               type="button"
               aria-label={t("home.openAccountMenu")}
               aria-haspopup="menu"
               aria-expanded={accountMenuOpen}
               onClick={() => {
-                setAccountMenuOpen((open) => !open);
+                setMenuOpen(false); setAccountMenuOpen((open) => !open);
                 setFavoriteMenuOpen(false);
               }}
             >
@@ -115,7 +121,7 @@ export function SiteNavigation() {
                 {accountInitial}
               </span>
               <span className="hidden max-w-32 truncate sm:inline">{displayName}</span>
-              <ChevronDown size={14} className={`transition ${accountMenuOpen ? "rotate-180" : ""}`} />
+              <ChevronDown size={14} className={`hidden sm:block transition ${accountMenuOpen ? "rotate-180" : ""}`} />
               </button>
 
               {accountMenuOpen ? (
@@ -125,7 +131,7 @@ export function SiteNavigation() {
                   type="button"
                   role="menuitem"
                   onClick={() => {
-                    setAccountMenuOpen(false);
+                    setAccountMenuOpen(false); setMenuOpen(false);
                     setSettingsOpen(true);
                   }}
                 >
@@ -142,14 +148,14 @@ export function SiteNavigation() {
 
             <div className="relative">
               <button
-                className={`relative inline-flex h-11 items-center gap-2 rounded-full border px-3 text-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:px-4 ${favoriteMenuOpen || pathname.startsWith("/favorites") ? "border-[rgba(208,188,255,0.5)] bg-[var(--accent-soft)] text-[var(--accent)]" : "border-[var(--line)] bg-white/[0.035] text-[var(--text)] hover:border-[var(--line-strong)] hover:bg-white/[0.07]"}`}
+                className={`relative inline-flex h-11 items-center gap-2 rounded-full border px-2 text-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:px-4 ${favoriteMenuOpen || pathname.startsWith("/favorites") ? "border-[rgba(208,188,255,0.5)] bg-[var(--accent-soft)] text-[var(--accent)]" : "border-[var(--line)] bg-white/[0.035] text-[var(--text)] hover:border-[var(--line-strong)] hover:bg-white/[0.07]"}`}
                 type="button"
                 aria-label={t("favorites.openMenu")}
                 aria-haspopup="dialog"
                 aria-expanded={favoriteMenuOpen}
                 onClick={() => {
                   setFavoriteMenuOpen((open) => !open);
-                  setAccountMenuOpen(false);
+                  setAccountMenuOpen(false); setMenuOpen(false);
                 }}
               >
                 <Heart size={16} fill={favoriteProducts.length ? "currentColor" : "none"} />

@@ -1,0 +1,596 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T18:45:42.183Z",
+  "title": "Design System: Lookeate",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Lavender",
+        "canonical": "#d0bcff",
+        "tonalRamp": [
+          "#0d0915",
+          "#271e3a",
+          "#483867",
+          "#67548f",
+          "#8a76b5",
+          "#ab99d3",
+          "#cfc2ef",
+          "#f0ecfc"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Lavender wash",
+        "canonical": "rgba(208, 188, 255, 0.16)",
+        "tonalRamp": [
+          "#0d0915",
+          "#271e3a",
+          "#483867",
+          "#67548f",
+          "#8a76b5",
+          "#ab99d3",
+          "#cfc2ef",
+          "#f0ecfc"
+        ]
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "Ink on lavender",
+        "canonical": "#1b1b1b",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#424242",
+          "#606060",
+          "#838383",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Charcoal",
+        "canonical": "#131313",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#424242",
+          "#606060",
+          "#838383",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "surface-lowest": {
+        "role": "neutral",
+        "displayName": "Deep charcoal",
+        "canonical": "#0e0e0e",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#424242",
+          "#606060",
+          "#838383",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "surface-low": {
+        "role": "neutral",
+        "displayName": "Low surface",
+        "canonical": "#1c1b1b",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#434242",
+          "#616060",
+          "#848383",
+          "#a5a4a4",
+          "#cbcaca",
+          "#efeeee"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Field surface",
+        "canonical": "#201f1f",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#434242",
+          "#616060",
+          "#848383",
+          "#a5a4a4",
+          "#cbcaca",
+          "#efeeee"
+        ]
+      },
+      "surface-high": {
+        "role": "neutral",
+        "displayName": "Raised surface",
+        "canonical": "#2a2a2a",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#424242",
+          "#606060",
+          "#838383",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "surface-highest": {
+        "role": "neutral",
+        "displayName": "Message surface",
+        "canonical": "#353534",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242423",
+          "#424241",
+          "#60605f",
+          "#838382",
+          "#a5a5a3",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Glass panel",
+        "canonical": "rgba(32, 31, 31, 0.78)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#434242",
+          "#616060",
+          "#848383",
+          "#a5a4a4",
+          "#cbcaca",
+          "#efeeee"
+        ]
+      },
+      "panel-strong": {
+        "role": "neutral",
+        "displayName": "Dense glass panel",
+        "canonical": "rgba(42, 42, 42, 0.94)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#424242",
+          "#606060",
+          "#838383",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(255, 255, 255, 0.1)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#424242",
+          "#606060",
+          "#838383",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong hairline",
+        "canonical": "rgba(255, 255, 255, 0.18)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#424242",
+          "#606060",
+          "#838383",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Warm white",
+        "canonical": "#e5e2e1",
+        "tonalRamp": [
+          "#0c0b0b",
+          "#252423",
+          "#444241",
+          "#62605f",
+          "#858281",
+          "#a6a4a3",
+          "#cccac9",
+          "#efeeee"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted text",
+        "canonical": "#b8b0b1",
+        "tonalRamp": [
+          "#0c0b0b",
+          "#262323",
+          "#464141",
+          "#655e5f",
+          "#888182",
+          "#aaa2a3",
+          "#cec9ca",
+          "#f0eeee"
+        ]
+      },
+      "muted-soft": {
+        "role": "neutral",
+        "displayName": "Soft muted text",
+        "canonical": "#8f8788",
+        "tonalRamp": [
+          "#0c0b0b",
+          "#262323",
+          "#474141",
+          "#665e5f",
+          "#898182",
+          "#aaa2a3",
+          "#cec9c9",
+          "#f0eeee"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#424242",
+          "#606060",
+          "#838383",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "action-ink": {
+        "role": "neutral",
+        "displayName": "Ink on white",
+        "canonical": "#111111",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#424242",
+          "#606060",
+          "#838383",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "recommendation-text": {
+        "role": "neutral",
+        "displayName": "Recommendation ink",
+        "canonical": "#1f1d22",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242326",
+          "#434146",
+          "#615f65",
+          "#848288",
+          "#a6a3a9",
+          "#cbc9ce",
+          "#efeef0"
+        ]
+      },
+      "recommendation-muted": {
+        "role": "neutral",
+        "displayName": "Recommendation secondary text",
+        "canonical": "#5e5962",
+        "tonalRamp": [
+          "#0c0b0d",
+          "#252327",
+          "#454048",
+          "#635e67",
+          "#86818a",
+          "#a7a2ab",
+          "#ccc9d0",
+          "#efeef0"
+        ]
+      },
+      "danger": {
+        "role": "error",
+        "displayName": "Coral",
+        "canonical": "#ffb4ab",
+        "tonalRamp": [
+          "#140706",
+          "#381a17",
+          "#65312c",
+          "#8c4b45",
+          "#b36e66",
+          "#d2918a",
+          "#efbdb6",
+          "#fde9e7"
+        ]
+      },
+      "danger-surface": {
+        "role": "error",
+        "displayName": "Error wash",
+        "canonical": "rgba(147, 0, 10, 0.24)",
+        "tonalRamp": [
+          "#1b0302",
+          "#470807",
+          "#7e0e0f",
+          "#ac2723",
+          "#d65047",
+          "#f57a6e",
+          "#ffb5ab",
+          "#ffe9e5"
+        ]
+      },
+      "danger-line": {
+        "role": "error",
+        "displayName": "Error outline",
+        "canonical": "rgba(255, 180, 171, 0.28)",
+        "tonalRamp": [
+          "#140706",
+          "#381a17",
+          "#65312c",
+          "#8c4b45",
+          "#b36e66",
+          "#d2918a",
+          "#efbdb6",
+          "#fde9e7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home statement with fluid sizing."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings from 40rem wide."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Store title on small screens."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Body text and controls that inherit its font."
+      },
+      "supporting": {
+        "displayName": "Supporting",
+        "purpose": "Inventory guidance and explanations."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Home action links and the store upload label."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase section labels on Home."
+      }
+    },
+    "shadows": [
+      {
+        "name": "soft",
+        "value": "0 16px 48px rgba(0, 0, 0, 0.22)",
+        "purpose": "Sign-in shell and inventory introduction."
+      },
+      {
+        "name": "floating",
+        "value": "0 8px 24px rgba(0, 0, 0, 0.18)",
+        "purpose": "Account menus, attachment options and other popovers."
+      },
+      {
+        "name": "module-hover",
+        "value": "0 18px 45px rgba(0, 0, 0, 0.46)",
+        "purpose": "Assistant tile on hover."
+      },
+      {
+        "name": "header-scrolled",
+        "value": "0 12px 35px rgba(0, 0, 0, 0.24)",
+        "purpose": "Navigation after scrolling."
+      },
+      {
+        "name": "recommendation",
+        "value": "inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 18px 42px rgba(0, 0, 0, 0.1)",
+        "purpose": "Top light and cast shadow of the recommendation panel."
+      },
+      {
+        "name": "mannequin",
+        "value": "drop-shadow(1.25rem 1.5rem 1.4rem rgba(0, 0, 0, 0.25))",
+        "purpose": "Filter on the rotating figure. The floor shadow stays separate."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Default Tailwind control transitions."
+      },
+      {
+        "name": "option-row",
+        "value": "160ms ease",
+        "purpose": "Background, text and border changes."
+      },
+      {
+        "name": "module-hover",
+        "value": "220ms ease",
+        "purpose": "Assistant tile shadow. Disabled with reduced motion."
+      },
+      {
+        "name": "mannequin-turn",
+        "value": "120ms ease-out",
+        "purpose": "Rotation outside direct dragging."
+      },
+      {
+        "name": "panel",
+        "value": "300ms ease-out",
+        "purpose": "Navigation geometry and recommendation panel reveal."
+      },
+      {
+        "name": "rise-in",
+        "value": "450ms ease-out",
+        "purpose": "Opacity fade for sign-in and messages. Disabled with reduced motion."
+      },
+      {
+        "name": "beta-word-reveal",
+        "value": "550ms ease-out",
+        "purpose": "Reveal each word on Home with a 70ms stagger. Disabled with reduced motion."
+      },
+      {
+        "name": "beta-text-shimmer",
+        "value": "5.8s cubic-bezier(0.22, 1, 0.36, 1) infinite",
+        "purpose": "Beta text only. Disabled with reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "2xl",
+        "value": "1536px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Home link to Lookeate Assistant.",
+      "html": "<a class=\"ds-primary\" href=\"/chat/new\">Open Lookeate Assistant<svg style=\"flex:none\" xmlns=\"http://www.w3.org/2000/svg\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a>",
+      "css": ".ds-primary{box-sizing:border-box;font:400 1rem/1.5 var(--font-sans, \"Avenir Next\", \"Segoe UI\", \"Helvetica Neue\", Helvetica, sans-serif);color:var(--text, #e5e2e1);display:inline-flex;align-items:center;justify-content:center;gap:.75rem;border-radius:9999px;cursor:pointer;transition:color 150ms cubic-bezier(.4,0,.2,1),background-color 150ms cubic-bezier(.4,0,.2,1),border-color 150ms cubic-bezier(.4,0,.2,1);text-decoration:none;padding:.875rem 1.5rem;font-size:.875rem;font-weight:600;line-height:1.25rem;background:#fff;color:#111}.ds-primary:hover,.ds-primary:active{background:oklch(14.1% 0.005 285.823);color:white}.ds-primary:focus-visible{outline:2px solid var(--accent, #d0bcff);outline-offset:4px}"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Companion link to the Home experiences.",
+      "html": "<a class=\"ds-secondary\" href=\"#experiences\">Explore experiences<svg style=\"flex:none\" xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 5v14\"></path><path d=\"m19 12-7 7-7-7\"></path></svg></a>",
+      "css": ".ds-secondary{box-sizing:border-box;font:400 1rem/1.5 var(--font-sans, \"Avenir Next\", \"Segoe UI\", \"Helvetica Neue\", Helvetica, sans-serif);color:var(--text, #e5e2e1);display:inline-flex;align-items:center;justify-content:center;gap:.75rem;border-radius:9999px;cursor:pointer;transition:color 150ms cubic-bezier(.4,0,.2,1),background-color 150ms cubic-bezier(.4,0,.2,1),border-color 150ms cubic-bezier(.4,0,.2,1);text-decoration:none;padding:.875rem 1.5rem;font-size:.875rem;font-weight:600;line-height:1.25rem;border:1px solid var(--line, rgba(255, 255, 255, 0.1));color:var(--muted, #b8b0b1)}.ds-secondary:hover,.ds-secondary:active{color:var(--text, #e5e2e1);border-color:var(--line-strong, rgba(255, 255, 255, 0.18))}.ds-secondary:focus-visible{outline:2px solid var(--accent, #d0bcff);outline-offset:4px}"
+    },
+    {
+      "name": "Store action",
+      "kind": "button",
+      "refersTo": "button-store",
+      "description": "Open the garment form from inventory.",
+      "html": "<button type=\"button\" class=\"ds-add\"><svg style=\"flex:none\" xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg>Add garment</button>",
+      "css": ".ds-add{box-sizing:border-box;font:400 1rem/1.5 var(--font-sans, \"Avenir Next\", \"Segoe UI\", \"Helvetica Neue\", Helvetica, sans-serif);color:var(--text, #e5e2e1);display:inline-flex;align-items:center;justify-content:center;gap:.75rem;border-radius:9999px;cursor:pointer;transition:color 150ms cubic-bezier(.4,0,.2,1),background-color 150ms cubic-bezier(.4,0,.2,1),border-color 150ms cubic-bezier(.4,0,.2,1);background:#fff;border:0;color:#111;gap:.5rem;padding:.75rem 1.25rem}.ds-add:hover,.ds-add:active{background:oklch(92% 0.004 286.32)}.ds-add:focus-visible{outline:2px solid var(--accent, #d0bcff);outline-offset:2px}"
+    },
+    {
+      "name": "Sign-in field",
+      "kind": "input",
+      "refersTo": "input-auth",
+      "description": "Email field with a tracked label and lavender focus border.",
+      "html": "<label class=\"ds-label\">Email<input type=\"email\" class=\"ds-field\" placeholder=\"your-email@example.com\" autocomplete=\"off\"></label>",
+      "css": ".ds-label{box-sizing:border-box;font:400 1rem/1.5 var(--font-sans, \"Avenir Next\", \"Segoe UI\", \"Helvetica Neue\", Helvetica, sans-serif);color:var(--text, #e5e2e1);display:block;color:var(--muted, #b8b0b1);font-size:.75rem;line-height:1rem;letter-spacing:.28em;text-transform:uppercase}.ds-field{box-sizing:border-box;font:400 1rem/1.5 var(--font-sans, \"Avenir Next\", \"Segoe UI\", \"Helvetica Neue\", Helvetica, sans-serif);color:var(--text, #e5e2e1);transition:color 150ms cubic-bezier(.4,0,.2,1),background-color 150ms cubic-bezier(.4,0,.2,1),border-color 150ms cubic-bezier(.4,0,.2,1);display:block;width:100%;margin-top:.75rem;letter-spacing:normal;text-transform:none;border:1px solid var(--line, rgba(255, 255, 255, 0.1));background:var(--surface, #201f1f);padding:1rem 1.25rem;border-radius:.5rem;outline:none}.ds-field::placeholder{color:color-mix(in oklab,currentColor 50%,transparent)}.ds-field:hover:not(:focus){border-color:var(--line, rgba(255, 255, 255, 0.1))}.ds-field:focus,.ds-field:focus-visible,.ds-field:active{border-color:var(--accent, #d0bcff)}"
+    },
+    {
+      "name": "Assistant navigation",
+      "kind": "nav",
+      "refersTo": "nav-option",
+      "description": "Workspace destinations with the current section highlighted.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Workspace\"><button type=\"button\" class=\"ds-option\"><svg style=\"flex:none\" xmlns=\"http://www.w3.org/2000/svg\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"></path><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"></path></svg>Home</button><button type=\"button\" class=\"ds-option\" aria-current=\"page\"><svg style=\"flex:none\" xmlns=\"http://www.w3.org/2000/svg\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z\"></path><path d=\"M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1\"></path></svg>Lookeate Assistant</button></nav>",
+      "css": ".ds-nav{display:grid;gap:.25rem}.ds-option{box-sizing:border-box;font:400 1rem/1.5 var(--font-sans, \"Avenir Next\", \"Segoe UI\", \"Helvetica Neue\", Helvetica, sans-serif);color:var(--text, #e5e2e1);display:inline-flex;align-items:center;justify-content:center;gap:.75rem;width:100%;justify-content:flex-start;padding:.625rem .75rem;border-radius:.5rem;background:transparent;border:none;cursor:pointer;color:var(--muted, #b8b0b1);transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease}.ds-option[aria-current]{background:var(--accent-soft, rgba(208, 188, 255, 0.16));color:var(--text, #e5e2e1)}.ds-option:hover,.ds-option:active{background:var(--surface-high, #2a2a2a);color:var(--text, #e5e2e1)}.ds-option:focus-visible{outline:2px solid var(--accent, #d0bcff);outline-offset:2px}"
+    },
+    {
+      "name": "Community filters",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "A pressed filter and its unselected neighbor.",
+      "html": "<div class=\"ds-filters\" role=\"group\" aria-label=\"Community\"><button type=\"button\" class=\"ds-filter\" aria-pressed=\"true\">All</button><button type=\"button\" class=\"ds-filter\" aria-pressed=\"false\">Events</button></div>",
+      "css": ".ds-filters{display:flex;flex-wrap:wrap;gap:.5rem}.ds-filter{box-sizing:border-box;font:400 1rem/1.5 var(--font-sans, \"Avenir Next\", \"Segoe UI\", \"Helvetica Neue\", Helvetica, sans-serif);color:var(--text, #e5e2e1);border-radius:9999px;cursor:pointer;transition:color 150ms cubic-bezier(.4,0,.2,1),background-color 150ms cubic-bezier(.4,0,.2,1),border-color 150ms cubic-bezier(.4,0,.2,1);background:transparent;color:var(--muted, #b8b0b1);border:1px solid var(--line, rgba(255, 255, 255, 0.1));padding:.5rem 1rem}.ds-filter:hover,.ds-filter:active{color:var(--text, #e5e2e1)}.ds-filter[aria-pressed=true]{background:var(--accent-soft, rgba(208, 188, 255, 0.16));border-color:var(--accent, #d0bcff);color:var(--accent, #d0bcff)}.ds-filter:focus-visible{outline:2px solid var(--accent, #d0bcff);outline-offset:2px}"
+    },
+    {
+      "name": "Inventory import",
+      "kind": "card",
+      "refersTo": "card-import",
+      "description": "Store guidance and the secondary file action.",
+      "html": "<article class=\"ds-import\"><div class=\"ds-import-row\"><span class=\"ds-file\"><svg style=\"flex:none\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"></path><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"></path><path d=\"M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1\"></path><path d=\"M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1\"></path></svg></span><div><h2 class=\"ds-import-title\">Upload a product file</h2><p class=\"ds-import-text\">Export the products from your store and upload that file here. It needs to be in JSON format. Products with an existing SKU will be updated automatically.</p></div></div><button type=\"button\" class=\"ds-upload\"><svg style=\"flex:none\" xmlns=\"http://www.w3.org/2000/svg\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 3v12\"></path><path d=\"m17 8-5-5-5 5\"></path><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path></svg>Choose JSON file</button></article>",
+      "css": ".ds-import{box-sizing:border-box;font:400 1rem/1.5 var(--font-sans, \"Avenir Next\", \"Segoe UI\", \"Helvetica Neue\", Helvetica, sans-serif);color:var(--text, #e5e2e1);padding:1.25rem;border:1px solid var(--line, rgba(255, 255, 255, 0.1));border-radius:1rem;background:var(--panel, rgba(32, 31, 31, 0.78));backdrop-filter:blur(24px)}.ds-import-row{display:flex;gap:.75rem;align-items:flex-start}.ds-file{display:inline-flex;border-radius:.75rem;padding:.5rem;margin-top:.125rem;background:var(--accent-soft, rgba(208, 188, 255, 0.16));color:var(--accent, #d0bcff)}.ds-import-title{font-size:1rem;font-weight:600;line-height:1.5;margin:0}.ds-import-text{font-size:.875rem;line-height:1.5rem;max-width:42rem;margin:.25rem 0 0;color:var(--muted, #b8b0b1)}.ds-upload{box-sizing:border-box;font:400 1rem/1.5 var(--font-sans, \"Avenir Next\", \"Segoe UI\", \"Helvetica Neue\", Helvetica, sans-serif);color:var(--text, #e5e2e1);display:inline-flex;align-items:center;justify-content:center;gap:.75rem;transition:color 150ms cubic-bezier(.4,0,.2,1),background-color 150ms cubic-bezier(.4,0,.2,1),border-color 150ms cubic-bezier(.4,0,.2,1);border-radius:9999px;cursor:pointer;background:transparent;gap:.5rem;padding:.625rem 1rem;margin-top:1.25rem;font-size:.875rem;font-weight:600;line-height:1.25rem;border:1px solid var(--line-strong, rgba(255, 255, 255, 0.18))}.ds-upload:hover,.ds-upload:active{background:var(--surface-high, #2a2a2a)}.ds-upload:focus-visible{outline:2px solid var(--accent, #d0bcff);outline-offset:2px}"
+    },
+    {
+      "name": "Message composer",
+      "kind": "custom",
+      "refersTo": "composer",
+      "description": "Attachment and search tools beside a short draft and the enabled send action.",
+      "html": "<div class=\"ds-compose\"><button class=\"ds-tool\" type=\"button\" aria-label=\"Open attachment actions\"><svg style=\"flex:none\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg></button><button class=\"ds-tool\" type=\"button\" aria-label=\"Chat search preferences\"><svg style=\"flex:none\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M14 17H5\"></path><path d=\"M19 7h-9\"></path><circle cx=\"17\" cy=\"17\" r=\"3\"></circle><circle cx=\"7\" cy=\"7\" r=\"3\"></circle></svg></button><textarea class=\"ds-draft\" rows=\"1\" aria-label=\"Message\" placeholder=\"Write your message to the stylist...\">Jeans</textarea><button type=\"button\" class=\"ds-send\" aria-label=\"Send message\"><svg style=\"flex:none\" xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m5 12 7-7 7 7\"></path><path d=\"M12 19V5\"></path></svg></button></div>",
+      "css": ".ds-compose{box-sizing:border-box;font:400 1rem/1.5 var(--font-sans, \"Avenir Next\", \"Segoe UI\", \"Helvetica Neue\", Helvetica, sans-serif);color:var(--text, #e5e2e1);display:flex;align-items:flex-end;gap:.75rem;padding:.75rem;max-width:56rem;border-radius:1.4rem;border:1px solid var(--line, rgba(255, 255, 255, 0.1));background:var(--surface, #201f1f)}.ds-tool,.ds-send{box-sizing:border-box;font:400 1rem/1.5 var(--font-sans, \"Avenir Next\", \"Segoe UI\", \"Helvetica Neue\", Helvetica, sans-serif);color:var(--text, #e5e2e1);display:inline-flex;align-items:center;justify-content:center;gap:.75rem;border-radius:9999px;cursor:pointer;transition:color 150ms cubic-bezier(.4,0,.2,1),background-color 150ms cubic-bezier(.4,0,.2,1),border-color 150ms cubic-bezier(.4,0,.2,1);flex:none;width:2.75rem;height:2.75rem;background:transparent;color:var(--muted, #b8b0b1);border:1px solid var(--line, rgba(255, 255, 255, 0.1));padding:0}.ds-tool:hover,.ds-tool:active{color:var(--text, #e5e2e1)}.ds-draft{box-sizing:border-box;font:400 1rem/1.5 var(--font-sans, \"Avenir Next\", \"Segoe UI\", \"Helvetica Neue\", Helvetica, sans-serif);color:var(--text, #e5e2e1);padding:.75rem .5rem;resize:none;min-width:0;flex:1;min-height:52px;background:transparent;border:0}.ds-draft::placeholder{color:var(--muted, #b8b0b1)}.ds-send{width:3rem;height:3rem;background:var(--accent, #d0bcff);color:var(--accent-ink, #1b1b1b);border:none}.ds-send:hover,.ds-send:active{opacity:.95}.ds-send:disabled{opacity:.6;cursor:not-allowed}.ds-tool:focus-visible{outline:2px solid var(--accent, #d0bcff);outline-offset:2px}.ds-send:focus-visible{outline:2px solid var(--accent, #d0bcff);outline-offset:2px}.ds-draft:focus-visible{outline:2px solid var(--accent, #d0bcff);outline-offset:2px}"
+    },
+    {
+      "name": "Outfit inspection",
+      "kind": "custom",
+      "refersTo": "recommendation",
+      "description": "Light panel in Lookeate Assistant before an outfit is selected.",
+      "html": "<aside class=\"ds-inspect\"><div class=\"ds-panel-head\"><h3 class=\"ds-panel-title\">Recommendations</h3><button type=\"button\" aria-label=\"Hide recommendation panel\" class=\"ds-hide\"><svg style=\"flex:none\" xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><div class=\"ds-panel-body\"><p class=\"ds-empty\">Select an outfit from the conversation to inspect it here.</p></div></aside>",
+      "css": ".ds-inspect{box-sizing:border-box;font:400 1rem/1.5 var(--font-sans, \"Avenir Next\", \"Segoe UI\", \"Helvetica Neue\", Helvetica, sans-serif);color:var(--text, #e5e2e1);--surface-low: rgba(255, 255, 255, 0.56); --surface: rgba(255, 255, 255, 0.68); --surface-high: rgba(255, 255, 255, 0.84); --surface-highest: rgba(255, 255, 255, 0.96); --line: rgba(25, 23, 28, 0.12); --line-strong: rgba(25, 23, 28, 0.2); --text: #1f1d22; --muted: #5e5962; --accent-soft: rgba(208, 188, 255, 0.4); --accent-ink: #ffffff; color: var(--text, #1f1d22); background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.76)), linear-gradient(145deg, rgba(208, 188, 255, 0.24), rgba(255, 255, 255, 0.72)); backdrop-filter: blur(34px) saturate(145%); -webkit-backdrop-filter: blur(34px) saturate(145%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 18px 42px rgba(0, 0, 0, 0.1);width:21rem;max-width:100%;border-radius:.75rem;overflow:hidden;border:1px solid var(--line,rgba(25,23,28,.12))}.ds-panel-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.25rem 1.5rem;border-bottom:1px solid var(--line,rgba(25,23,28,.12))}.ds-panel-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1rem;line-height:1.5rem;font-weight:600;margin:0}.ds-hide{display:inline-flex;align-items:center;justify-content:center;gap:.75rem;transition:color 150ms cubic-bezier(.4,0,.2,1),background-color 150ms cubic-bezier(.4,0,.2,1),border-color 150ms cubic-bezier(.4,0,.2,1);flex:none;color:var(--muted,#5e5962);border:0;padding:0;background:transparent;width:2rem;height:2rem;cursor:pointer}.ds-hide:hover,.ds-hide:active{color:var(--text,#1f1d22)}.ds-hide:focus-visible{outline:2px solid var(--accent, #d0bcff);outline-offset:2px}.ds-panel-body{padding:1.5rem}.ds-empty{margin:0;font-size:.875rem;line-height:1.75rem;color:var(--muted,#5e5962);padding:1.25rem 0;border-block:1px dashed var(--line-strong,rgba(25,23,28,.2))}"
+    },
+    {
+      "name": "Fitting stage",
+      "kind": "custom",
+      "refersTo": "mannequin",
+      "description": "Sculpted mannequin with a separate ground shadow, shown at rest.",
+      "html": "<div class=\"ds-figure-stage\" tabindex=\"0\" role=\"img\" aria-label=\"Mannequin in front view\"><div class=\"ds-figure-shadow\" aria-hidden=\"true\"></div><div class=\"ds-figure-wrap\" aria-hidden=\"true\"><div class=\"ds-figure-head\"></div><div class=\"ds-figure-neck\"></div><div class=\"ds-figure-torso\"></div><div class=\"ds-figure-arm ds-figure-arm-left\"></div><div class=\"ds-figure-arm ds-figure-arm-right\"></div><div class=\"ds-figure-leg ds-figure-leg-left\"></div><div class=\"ds-figure-leg ds-figure-leg-right\"></div></div></div>",
+      "css": ".ds-figure-stage { min-height: 34rem; perspective: 900px; outline: none; }.ds-figure-stage:focus-visible::after { content: \"\"; position: absolute; inset: 1rem; border: 1px solid var(--accent, #d0bcff); border-radius: 1.5rem; pointer-events: none; }.ds-figure-wrap { position: relative; width: 15rem; height: 31rem; transform-style: preserve-3d; transition: transform 120ms ease-out; filter: drop-shadow(1.25rem 1.5rem 1.4rem rgba(0, 0, 0, 0.25)); }.ds-figure-stage:active .ds-figure-wrap { transition: none; }.ds-figure-shadow { position: absolute; bottom: 1.75rem; left: 50%; width: 14rem; height: 2.2rem; border-radius: 50%; background: rgba(0, 0, 0, 0.42); filter: blur(14px); transform: translateX(-50%); }.ds-figure-head, .ds-figure-neck, .ds-figure-torso, .ds-figure-arm, .ds-figure-leg { position: absolute; background: linear-gradient(90deg, #918b86 0%, #d5cfca 46%, #f0ebe7 68%, #8c8783 100%); box-shadow: inset -10px 0 14px rgba(51, 46, 44, 0.22), inset 8px 0 12px rgba(255, 255, 255, 0.18); }.ds-figure-head { left: 50%; top: 0; width: 4.2rem; height: 5rem; border-radius: 46% 46% 43% 43%; transform: translateX(-50%) translateZ(0.45rem); }.ds-figure-neck { left: 50%; top: 4.45rem; width: 1.8rem; height: 2.15rem; border-radius: 0.6rem; transform: translateX(-50%); }.ds-figure-torso { left: 50%; top: 6.2rem; width: 7.6rem; height: 10.8rem; border-radius: 2.7rem 2.7rem 1.6rem 1.6rem; clip-path: polygon(11% 0, 89% 0, 76% 100%, 24% 100%); transform: translateX(-50%) translateZ(0.1rem); }.ds-figure-arm { top: 6.7rem; width: 1.65rem; height: 13.2rem; border-radius: 1rem; transform-origin: top center; }.ds-figure-arm-left { left: 3rem; transform: rotate(5deg) translateZ(-0.1rem); }.ds-figure-arm-right { right: 3rem; transform: rotate(-5deg) translateZ(-0.1rem); }.ds-figure-leg { top: 16.1rem; width: 2.35rem; height: 14.4rem; border-radius: 0.9rem 0.9rem 1.1rem 1.1rem; }.ds-figure-leg-left { left: 4.75rem; transform: rotate(1.5deg); }.ds-figure-leg-right { right: 4.75rem; transform: rotate(-1.5deg); }.ds-figure-stage{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background: radial-gradient(circle at 52% 42%, rgba(208, 188, 255, 0.06), transparent 26rem), linear-gradient(160deg, #111111, #171717 50%, #101010);}.ds-figure-wrap{flex:none;transform:rotateY(0deg)}.ds-figure-stage:hover{cursor:grab}.ds-figure-stage:active{cursor:grabbing}@media(max-width:639px){.ds-figure-wrap{scale:.88;transform-origin:center center}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Fashion Atelier",
+    "overview": "Lookeate feels like a contemporary fashion studio. On Home, a generous gap separates the search field from a tightly set serif headline. Store pages use the same serif for a compact title, leaving room for product photos, labels and controls. Both spaces should feel confident and expressive.\n\nTwo moments give the work dimension. A light panel brings an outfit forward beside a dark conversation. In Create your style, side lighting and a soft floor shadow make the mannequin feel solid as it turns. Keep the tools around both quiet enough for the eye to settle on the clothes.",
+    "keyCharacteristics": [
+      "Closely spaced serif headlines and open, widely tracked labels.",
+      "Charcoal surfaces, warm white text and lavender selection cues.",
+      "Translucent navigation above the page and a bright surface for outfit inspection.",
+      "A sculpted figure framed by compact garment controls."
+    ],
+    "rules": [
+      {
+        "name": "The Recommendation Panel Rule",
+        "body": "Inside `.surface-recommendation`, switch both text and dividers to dark values. Its local ink (#1f1d22), secondary text (#5e5962), 12% dark lines and 40% lavender tint belong together. Keep the surrounding conversation and the outfit modal dark.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mannequin Rule",
+        "body": "Keep the floor shadow stationary while the figure rotates. A 900px perspective, highlights across each body segment and a separate drop shadow give the figure volume. The 120ms ease-out transition stops during direct dragging.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do give the store title room to grow from 2.25rem to 3rem while keeping product identifiers at 10px.",
+      "Do test the 21rem light panel and the dark outfit modal with the same recommendation.",
+      "Do keep the mannequin’s 14px blurred floor shadow separate from the rotating figure.",
+      "Do pair the 16% lavender selection tint with a visible mark, border or active text treatment."
+    ],
+    "donts": [
+      "Don't replace the studio character with a generic corporate dashboard of identical summary cards.",
+      "Don't carry warm white #e5e2e1 body text into the light recommendation panel.",
+      "Don't apply the Home display’s −0.055em tracking to menu labels, forms or product descriptions.",
+      "Don't use the Assistant tile’s 45px hover blur on ordinary inventory rows."
+    ]
+  }
+}

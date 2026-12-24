@@ -19,6 +19,19 @@ test("home fits a narrow phone and keeps all five navigation destinations access
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(320);
+  await page.getByRole("button", { name: "Pausar esfera" }).click();
+  await expect(
+    page.getByRole("button", { name: "Girar esfera" }),
+  ).toBeVisible();
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          Array.from(document.images).filter((image) => image.naturalWidth > 0)
+            .length,
+      ),
+    )
+    .toBeGreaterThan(20);
   await page.screenshot({
     animations: "disabled",
     path: "test-results/home-320.png",

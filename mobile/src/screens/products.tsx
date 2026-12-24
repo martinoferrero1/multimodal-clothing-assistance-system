@@ -579,18 +579,78 @@ export function FavoritesScreen() {
     />
   );
 }
-export function OutfitScreen({ route }: ScreenProps<"Outfit">) {
+export function OutfitScreen({ route, navigation }: ScreenProps<"Outfit">) {
+  const { l } = useApp();
+  const [choices, setChoices] = useState<Record<number, number>>({});
+  const outfit = route.params.outfit;
+  const names = outfit.items.map(
+    (item, i) =>
+      garmentProducts(item)[choices[i] ?? 0]?.product_display_name ??
+      item.summary_label,
+  );
+  function refine(prompt: string) {
+    navigation.popTo(
+      "Chat",
+      { draft: prompt + " — " + names.join(", ") + "." },
+      { merge: true },
+    );
+  }
   return (
     <Page>
-      <Text style={s.title}>{route.params.outfit.summary_label}</Text>
-      {route.params.outfit.items.map((item, i) => (
-        <View key={i} style={{ gap: 12 }}>
-          <Text style={s.heading}>{item.garment_type_label}</Text>
-          {garmentProducts(item).map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </View>
-      ))}
+      <Text style={s.title}>{outfit.summary_label}</Text>
+      <View style={s.wrap}>
+        <Button
+          title={l("Más casual", "More casual")}
+          secondary
+          onPress={() =>
+            refine(
+              l(
+                "Hacé una versión más casual de este look",
+                "Make this outfit more casual",
+              ),
+            )
+          }
+        />
+        <Button
+          title={l("Más formal", "More formal")}
+          secondary
+          onPress={() =>
+            refine(
+              l(
+                "Hacé una versión más formal de este look",
+                "Make this outfit more formal",
+              ),
+            )
+          }
+        />
+      </View>
+      {outfit.items.map((item, i) => {
+        const options = garmentProducts(item);
+        return (
+          <View key={i} style={{ gap: 12 }}>
+            <Text style={s.heading}>{item.garment_type_label}</Text>
+            {options.length === 0 && (
+              <Text style={s.muted}>{item.summary_label}</Text>
+            )}
+            {options.map((product, j) => (
+              <View key={product.id} style={{ gap: 6 }}>
+                <ProductCard product={product} />
+                {options.length > 1 && (
+                  <Chip
+                    title={
+                      (choices[i] ?? 0) === j
+                        ? l("En el look", "In this look")
+                        : l("Usar esta prenda", "Use this piece")
+                    }
+                    selected={(choices[i] ?? 0) === j}
+                    onPress={() => setChoices((prev) => ({ ...prev, [i]: j }))}
+                  />
+                )}
+              </View>
+            ))}
+          </View>
+        );
+      })}
     </Page>
   );
 }

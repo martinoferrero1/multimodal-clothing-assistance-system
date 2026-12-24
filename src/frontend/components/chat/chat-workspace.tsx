@@ -1,5 +1,7 @@
 "use client";
 
+import { garmentProducts } from "@/lib/recommendations";
+import { describeLook } from "@/lib/wardrobe";
 import Image from "next/image";
 import { startTransition, useEffect, useRef, useState } from "react";
 import {
@@ -53,6 +55,7 @@ import { AssistantMessageBody } from "./assistant-message-body";
 
 type ChatWorkspaceProps = {
   conversationId: string;
+  pieces?: string;
 };
 
 type PendingImage = {
@@ -130,7 +133,7 @@ function getDisplayError(error: DisplayError, t: Translator) {
   return "key" in error ? t(error.key, error.params) : error.message;
 }
 
-export function ChatWorkspace({ conversationId }: ChatWorkspaceProps) {
+export function ChatWorkspace({ conversationId, pieces = "" }: ChatWorkspaceProps) {
   const auth = useAuth();
   const router = useRouter();
   const { language, t } = useLocale();
@@ -138,7 +141,10 @@ export function ChatWorkspace({ conversationId }: ChatWorkspaceProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [conversation, setConversation] = useState<Conversation | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [draft, setDraft] = useState("");
+  const thread = useRef<HTMLDivElement>(null);
+  const followLatest = useRef(true);
+  const composer = useRef<HTMLTextAreaElement>(null);
+  const [draft, setDraft] = useState(() => conversationId === "new" ? describeLook(pieces, language === "es") : "");
   const [selectedImages, setSelectedImages] = useState<PendingImage[]>([]);
   const [attachmentMenuOpen, setAttachmentMenuOpen] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -261,7 +267,8 @@ export function ChatWorkspace({ conversationId }: ChatWorkspaceProps) {
   const activeOutfitTitle =
     activeRecommendationPayload?.recommendations.outfits[activeOutfitIndex]?.summary_label ??
     t("chat.outfitDetails");
-  const canUseRecommendationPanel = showRecommendationPanel && isLargeScreen;
+  const canUseRecommendationPanel = showRecommendationPanel && isLargeScreen &&
+    messages.some(message => message.final_response_payload?.recommendations.outfits.length);
   const usesRecommendationPanel = canUseRecommendationPanel && !recommendationPanelHidden;
   const shouldMarkSelectedOutfit = usesRecommendationPanel || outfitModalOpen;
   const userDefaultPriorityFields = auth.user?.search_preferences?.priority_fields ?? [];
@@ -292,14 +299,20 @@ export function ChatWorkspace({ conversationId }: ChatWorkspaceProps) {
     };
   }, [outfitModalOpen]);
 
+  useEffect(() => {
+    const element = thread.current;
+    if (element && followLatest.current) element.scrollTop = element.scrollHeight;
+  }, [messages, loading]);
+
   async function handleSend(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const trimmed = draft.trim();
     const imagesToSend = selectedImages;
-    if ((!trimmed && imagesToSend.length === 0) || auth.status !== "authenticated" || sending) {
+    if ((!trimmed && imagesToSend.length === 0) || auth.status !== "authenticated" || sending || loading || (conversationId !== "new" && !conversation)) {
       return;
     }
 
+    followLatest.current = true;
     setSending(true);
     setError(null);
     setDraft("");
@@ -349,7 +362,7 @@ export function ChatWorkspace({ conversationId }: ChatWorkspaceProps) {
 
     try {
       let activeConversation = conversation;
-      if (conversationId === "new" || !activeConversation) {
+      if (!activeConversation) {
         activeConversation = await createConversation(displayContent.slice(0, 60));
         setConversation(activeConversation);
       }
@@ -369,7 +382,8 @@ export function ChatWorkspace({ conversationId }: ChatWorkspaceProps) {
         ]);
       });
 
-      await refreshConversations();
+      // A sidebar refresh failure must not turn a delivered message into a retry.
+      void refreshConversations().catch(() => undefined);
 
       if (conversationId === "new") {
         startTransition(() => {
@@ -378,6 +392,7 @@ export function ChatWorkspace({ conversationId }: ChatWorkspaceProps) {
       }
     } catch (caughtError) {
       setMessages((current) => current.filter((message) => !message.pending));
+      setDraft(trimmed);
       setSelectedImages(imagesToSend);
       setError(
         caughtError instanceof ApiError && caughtError.hasExternalMessage
@@ -387,6 +402,16 @@ export function ChatWorkspace({ conversationId }: ChatWorkspaceProps) {
     } finally {
       setSending(false);
     }
+  }
+
+  function suggest(text: string) {
+    if (sending) return;
+    setDraft(previous => previous.trim() ? previous.trimEnd() + "\n" + text : text);
+    if (outfitModalOpen) handleCloseOutfitModal();
+    requestAnimationFrame(() => {
+      composer.current?.focus();
+      composer.current?.scrollIntoView({ block: "nearest" });
+    });
   }
 
   function handleDraftKeyDown(event: React.KeyboardEvent<HTMLTextAreaElement>) {
@@ -529,10 +554,10 @@ export function ChatWorkspace({ conversationId }: ChatWorkspaceProps) {
         },
       );
       setConversation(updatedConversation);
-      await refreshConversations();
+      void refreshConversations().catch(() => undefined);
       setChatSettingsOpen(false);
 
-      if (conversationId === "new") {
+      if (conversationId === "new" && !draft && !selectedImages.length) {
         startTransition(() => {
           router.replace(`/chat/${updatedConversation.id}`);
         });
@@ -550,7 +575,7 @@ export function ChatWorkspace({ conversationId }: ChatWorkspaceProps) {
 
   return (
     <section
-      className={`relative grid min-h-[calc(100vh-2rem)] gap-4 transition-[grid-template-columns,gap] duration-300 ease-out lg:h-full lg:min-h-0 lg:pt-4 ${
+      className={`relative grid h-full min-h-0 gap-4 motion-safe:transition-[grid-template-columns,gap] duration-300 ease-out lg:pt-4 ${
         canUseRecommendationPanel
           ? recommendationPanelHidden
             ? "lg:grid-cols-[minmax(0,1fr)_0rem] lg:gap-0 lg:overflow-hidden"
@@ -558,11 +583,15 @@ export function ChatWorkspace({ conversationId }: ChatWorkspaceProps) {
           : "grid-cols-1"
       }`}
     >
-      <div className="flex min-h-[75vh] flex-col lg:h-full lg:min-h-0">
+      <div className="flex h-full min-h-0 min-w-0 flex-col">
         <div
-          className={`thread-fade scroll-muted min-h-0 flex-1 overflow-y-auto px-5 py-8 sm:px-8 ${
+          ref={thread}
+          onScroll={({ currentTarget }) => {
+            followLatest.current = currentTarget.scrollHeight - currentTarget.scrollTop - currentTarget.clientHeight < 72;
+          }}
+          className={`thread-fade scroll-muted min-h-0 flex-1 overflow-y-auto px-2 py-6 sm:px-8 ${
             !loading && !error && messages.length === 0
-              ? "flex items-center justify-center"
+              ? "flex flex-col"
               : ""
           }`}
         >
@@ -575,31 +604,32 @@ export function ChatWorkspace({ conversationId }: ChatWorkspaceProps) {
             </div>
           ) : null}
 
-          {!loading && error ? (
-            <div className="mx-auto w-full max-w-4xl rounded-[1.4rem] border border-[var(--danger-line)] bg-[var(--danger-surface)] px-5 py-4 text-sm text-[var(--danger)]">
-              {getDisplayError(error, t)}
-            </div>
-          ) : null}
-
           {!loading && !error && messages.length === 0 ? (
-            <div className="mx-auto w-full max-w-4xl animate-rise-in rounded-lg border border-dashed border-[var(--line-strong)] bg-[rgba(208,188,255,0.06)] p-8 text-center">
-              <div className="flex items-center justify-center gap-3 text-[var(--text)]">
-                <Sparkles size={30} className="shrink-0 text-[var(--accent)]" />
-                <h2 className="serif text-4xl leading-none">
-                  {t("chat.emptyTitle")}
-                </h2>
+            <div className="m-auto w-full max-w-xl motion-safe:animate-rise-in">
+              <Sparkles size={24} className="mb-5 text-[var(--accent)]" />
+              <h2 className="serif text-4xl leading-tight text-balance">{t("chat.emptyTitle")}</h2>
+              <div className="mt-6 divide-y divide-[var(--line)] border-y border-[var(--line)]">
+                {(language === "es" ? [
+                  "Armá dos looks para una cena informal.",
+                  "Quiero combinar jeans con zapatillas blancas.",
+                  "Necesito un look de oficina para un día de calor.",
+                ] : [
+                  "Build two outfits for a casual dinner.",
+                  "Help me style jeans with white sneakers.",
+                  "I need an office outfit for a hot day.",
+                ]).map(idea => (
+                  <button key={idea} className="flex w-full items-center justify-between gap-4 py-4 text-left text-sm text-[var(--muted)] hover:text-[var(--accent)]" onClick={() => suggest(idea)}>
+                    {idea}<Plus size={16} className="shrink-0"/>
+                  </button>
+                ))}
               </div>
-
-              <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[var(--muted)]">
-                {t("chat.emptyDescription")}
-              </p>
             </div>
           ) : null}
 
-          {!loading && !error && messages.length > 0 ? (
+          {!loading && messages.length > 0 ? (
             <div className="mx-auto w-full max-w-4xl space-y-8">
               <div className="flex justify-center">
-                <span className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-2 text-[11px] uppercase tracking-[0.28em] text-[var(--muted)]">
+                <span className="text-xs text-[var(--muted)]">
                   {formatShortDate(messages[messages.length - 1].created_at, language)}
                 </span>
               </div>
@@ -669,10 +699,16 @@ export function ChatWorkspace({ conversationId }: ChatWorkspaceProps) {
         </div>
 
         <form
-          className="px-5 pb-5 pt-3 sm:px-8"
+          className="shrink-0 pt-2 sm:px-8 sm:pb-5"
           onSubmit={handleSend}
         >
-          <div className="mx-auto w-full max-w-4xl rounded-[1.4rem] border border-[var(--line)] bg-[var(--surface)] p-3">
+          {!loading && error ? (
+            <div role="alert" className="mx-auto mb-2 max-h-28 w-full max-w-4xl overflow-y-auto rounded-xl border border-[var(--danger-line)] bg-[var(--danger-surface)] px-5 py-4 text-sm text-[var(--danger)]">
+              {getDisplayError(error, t)}
+            </div>
+          ) : null}
+
+          <div className="mx-auto w-full max-w-4xl rounded-[1.4rem] border border-[var(--line)] bg-[var(--surface)] p-2 focus-within:border-[var(--accent)] sm:p-3">
             {selectedImages.length > 0 ? (
               <div className="mb-3 flex flex-wrap gap-2 px-1">
                 {selectedImages.map((image) => (
@@ -700,11 +736,12 @@ export function ChatWorkspace({ conversationId }: ChatWorkspaceProps) {
                 ))}
               </div>
             ) : null}
-            <div className="flex items-end gap-3">
+            <div className="flex flex-wrap items-end gap-1 sm:flex-nowrap sm:gap-3">
               <div className="relative">
                 <button
                   className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--line)] text-[var(--muted)] transition hover:text-[var(--text)]"
                   type="button"
+                  disabled={sending}
                   onClick={() => setAttachmentMenuOpen((open) => !open)}
                   aria-label={t("chat.openAttachmentActions")}
                   aria-expanded={attachmentMenuOpen}
@@ -747,6 +784,7 @@ export function ChatWorkspace({ conversationId }: ChatWorkspaceProps) {
               <button
                 className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--line)] text-[var(--muted)] transition hover:text-[var(--text)]"
                 type="button"
+                disabled={sending}
                 onClick={handleOpenChatSettings}
                 aria-label={t("chat.searchPreferences")}
               >
@@ -754,17 +792,20 @@ export function ChatWorkspace({ conversationId }: ChatWorkspaceProps) {
               </button>
 
               <textarea
-                className="min-h-[52px] flex-1 resize-none bg-transparent px-2 py-3 text-sm leading-7 outline-none placeholder:text-[var(--muted)]"
+                ref={composer}
+                aria-label={t("chat.messagePlaceholder")}
+                readOnly={sending}
+                className="order-first max-h-[min(25dvh,10rem)] min-h-11 min-w-0 basis-full resize-none bg-transparent px-2 py-2 text-base leading-6 [field-sizing:content] sm:order-none sm:min-h-[52px] sm:flex-1 sm:py-3 sm:text-sm sm:leading-7 outline-none placeholder:text-[var(--muted)]"
                 placeholder={t("chat.messagePlaceholder")}
-                rows={1}
+                rows={Math.min(5, Math.max(1, draft.split("\n").length, Math.ceil(draft.length / 54)))}
                 value={draft}
                 onChange={(event) => setDraft(event.target.value)}
                 onKeyDown={handleDraftKeyDown}
               />
 
               <button
-                className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--accent-ink)] transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60"
-                disabled={sending || (!draft.trim() && selectedImages.length === 0)}
+                className="ml-auto inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--accent-ink)] transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60"
+                disabled={loading || sending || (!draft.trim() && selectedImages.length === 0)}
                 type="submit"
                 aria-label={t("chat.sendMessage")}
               >
@@ -797,6 +838,7 @@ export function ChatWorkspace({ conversationId }: ChatWorkspaceProps) {
               ? "pointer-events-none translate-x-3 opacity-0 blur-[1px]"
               : "translate-x-0 opacity-100 blur-0"
           }`}
+          inert={recommendationPanelHidden}
           aria-hidden={recommendationPanelHidden}
         >
           <div className="flex items-center justify-between gap-4 border-b border-[var(--line)] px-6 py-5">
@@ -831,6 +873,9 @@ export function ChatWorkspace({ conversationId }: ChatWorkspaceProps) {
                   </button>
                 </div>
                 <RecommendationContent
+                  key={selectedOutfitState.messageId + "-" + activeOutfitIndex}
+                  suggest={suggest}
+                  sending={sending}
                   payload={activeRecommendationPayload}
                   selectedOutfitIndex={activeOutfitIndex}
                 />
@@ -850,7 +895,7 @@ export function ChatWorkspace({ conversationId }: ChatWorkspaceProps) {
             onClick={handleCloseOutfitModal}
           />
           <div
-            className="modal-shell relative z-10 flex h-[min(44rem,calc(100dvh-2rem))] w-full max-w-4xl flex-col overflow-hidden rounded-xl sm:h-[min(44rem,calc(100dvh-3rem))]"
+            className="modal-shell relative z-10 flex max-h-[calc(100dvh-2rem)] w-full max-w-xl flex-col overflow-hidden rounded-xl"
             role="dialog"
             aria-modal="true"
             aria-labelledby="outfit-dialog-title"
@@ -870,6 +915,9 @@ export function ChatWorkspace({ conversationId }: ChatWorkspaceProps) {
 
             <div className="modal-body scroll-modal min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-6">
               <RecommendationContent
+                  key={selectedOutfitState.messageId + "-" + activeOutfitIndex}
+                  suggest={suggest}
+                  sending={sending}
                 payload={activeRecommendationPayload}
                 selectedOutfitIndex={activeOutfitIndex}
               />
@@ -1133,13 +1181,18 @@ function ChatSearchPreferencesModal({
 }
 
 function RecommendationContent({
+  suggest,
+  sending,
   payload,
   selectedOutfitIndex,
 }: {
+  suggest: (text: string) => void;
+  sending: boolean;
   payload: FinalResponsePayload;
   selectedOutfitIndex: number;
 }) {
   const { language, t } = useLocale();
+  const [indices, setIndices] = useState<Record<number, number>>({});
   const outfits = payload.recommendations.outfits;
   const selectedOutfit = outfits[selectedOutfitIndex] ?? outfits[0];
 
@@ -1147,11 +1200,17 @@ function RecommendationContent({
     return null;
   }
 
+  const choices = selectedOutfit.items.map((item, index) => {
+    const products = garmentProducts(item);
+    return { products, current: products[indices[index] ?? 0] ?? null };
+  });
+  const names = choices.map(({ current }, i) => current?.product_display_name || selectedOutfit.items[i].summary_label);
   return (
     <article>
       <div className="divide-y divide-[var(--line)] border-b border-[var(--line)]">
         {selectedOutfit.items.map((item, itemIndex) => {
-          const image = getProductImage(item.best_match);
+          const { products, current } = choices[itemIndex];
+          const image = getProductImage(current);
 
           return (
             <article
@@ -1161,7 +1220,7 @@ function RecommendationContent({
               {image ? (
                 <Image
                   alt={
-                    item.best_match?.product_display_name || item.summary_label
+                    current?.product_display_name || item.summary_label
                   }
                   className="aspect-[4/5] w-full rounded-lg object-cover"
                   src={image}
@@ -1176,26 +1235,44 @@ function RecommendationContent({
 
               <div className="min-w-0">
                 <p className="mt-1 line-clamp-2 text-sm leading-6 text-[var(--muted)]">
-                  {item.best_match?.product_display_name ||
+                  {current?.product_display_name ||
                     t("product.noPreciseMatch")}
                 </p>
                 <p className="mt-2 text-xs leading-6 text-[var(--muted)]">
                   {getProductMeta(
-                    item.best_match,
+                    current,
                     t("product.noPreciseMatch"),
                     t("product.curatedSelection"),
                   )}
                 </p>
-                {item.best_match?.price !== null &&
-                item.best_match?.price !== undefined ? (
+                {current?.price !== null &&
+                current?.price !== undefined ? (
                   <div className="mt-3 text-xs font-semibold text-[var(--text)]">
-                    {formatPrice(item.best_match.price, language)}
+                    {formatPrice(current.price, language)}
                   </div>
                 ) : null}
+                {products.length > 1 && (
+                  <button type="button" className="mt-2 min-h-10 text-left text-xs font-semibold underline underline-offset-4"
+                    onClick={() => setIndices(prev => ({...prev, [itemIndex]: ((prev[itemIndex] ?? 0) + 1) % products.length}))}>
+                    {language === "es" ? "Cambiar prenda" : "Swap piece"} · {(indices[itemIndex] ?? 0) + 1}/{products.length}
+                  </button>
+                )}
               </div>
             </article>
           );
         })}
+      </div>
+      <div className="mt-5 flex flex-wrap gap-2">
+        {(language === "es" ? [
+          ["Más casual", "Hacé una versión más casual de este look"],
+          ["Más formal", "Hacé una versión más formal de este look"],
+        ] : [
+          ["More casual", "Make this outfit more casual"],
+          ["More formal", "Make this outfit more formal"],
+        ]).map(([label, prompt]) => (
+          <button type="button" key={label} disabled={sending} onClick={() => suggest(prompt + " — " + names.join(", ") + ".")}
+            className="min-h-11 rounded-full border border-[var(--line-strong)] px-3 text-sm hover:bg-[var(--accent-soft)] disabled:opacity-60">{label}</button>
+        ))}
       </div>
     </article>
   );

@@ -58,15 +58,15 @@ export function SiteFooter() {
             <p className="text-sm font-semibold text-[var(--text)]">{t("footer.lookeate")}</p>
             <ul className="mt-5 space-y-3 text-sm text-[var(--muted)]">
               <li><Link className="transition hover:text-[var(--text)]" href="/">{t("footer.home")}</Link></li>
-              <li><Link className="transition hover:text-[var(--text)]" href="#about">{t("footer.about")}</Link></li>
-              <li><Link className="transition hover:text-[var(--text)]" href="#about">{t("footer.beta")}</Link></li>
+              <li><Link className="transition hover:text-[var(--text)]" href="/#about">{t("footer.about")}</Link></li>
+              <li><Link className="transition hover:text-[var(--text)]" href="/#about">{t("footer.beta")}</Link></li>
             </ul>
           </nav>
 
           <nav aria-label={t("footer.explore")}>
             <p className="text-sm font-semibold text-[var(--text)]">{t("footer.explore")}</p>
             <ul className="mt-5 space-y-3 text-sm text-[var(--muted)]">
-              <li><Link className="transition hover:text-[var(--text)]" href="#experiences">{t("footer.experiences")}</Link></li>
+              <li><Link className="transition hover:text-[var(--text)]" href="/#experiences">{t("footer.experiences")}</Link></li>
               <li><Link className="transition hover:text-[var(--text)]" href="/chat/new">{t("footer.conversations")}</Link></li>
               <li><Link className="transition hover:text-[var(--text)]" href="/style">{t("footer.style")}</Link></li>
             </ul>

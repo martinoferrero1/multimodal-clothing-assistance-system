@@ -1,0 +1,47 @@
+{
+  "skills": {
+    "forms": {
+      "commit": "af21dcfa71d83104a9e0beb04ffedf79f800f53c",
+      "computedHash": "f1f5af636c9da6a4b739df5e4f9b042e84bc875a097b89925c9ecb9129c1255a",
+      "skillPath": "skills/forms/SKILL.md",
+      "source": "aladicf/better-web-ui",
+      "sourceType": "github"
+    },
+    "harden": {
+      "commit": "af21dcfa71d83104a9e0beb04ffedf79f800f53c",
+      "computedHash": "447d3d6d4ff757c9453b00c3899cf65059b40ca756a2d1d8ecfd5fb15c92a67c",
+      "skillPath": "skills/harden/SKILL.md",
+      "source": "aladicf/better-web-ui",
+      "sourceType": "github"
+    },
+    "test": {
+      "commit": "af21dcfa71d83104a9e0beb04ffedf79f800f53c",
+      "computedHash": "0c38ac3e36a61d044db76ce3e0aef599825e7a0dbc2a2cd51d16e3941d56851d",
+      "skillPath": "skills/test/SKILL.md",
+      "source": "aladicf/better-web-ui",
+      "sourceType": "github"
+    },
+    "vercel-react-best-practices": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5b2570ca07db182833ba721f0f2c4482370a91a2d4b494050c3388fb8efe6a05",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "vercel-react-native-skills": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "90da57bae48f3e5c53c0aa83348a246c535f1fe7a27e2df12082542edd4fe642",
+      "skillPath": "skills/react-native-skills/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

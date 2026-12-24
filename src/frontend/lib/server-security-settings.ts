@@ -24,7 +24,7 @@ function isHttpsUrl(value: string | undefined): boolean {
   }
 }
 
-export function getServerSecuritySettings(env = process.env): ServerSecuritySettings {
+export function getServerSecuritySettings(env: Readonly<Record<string, string | undefined>> = process.env): ServerSecuritySettings {
   const appEnvironment = (env.APP_ENV ?? "local") as AppEnvironment;
   if (!["local", "test", "staging", "production"].includes(appEnvironment)) {
     throw new Error("APP_ENV must be local, test, staging, or production");
